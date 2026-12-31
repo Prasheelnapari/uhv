@@ -388,20 +388,28 @@ input[type="range"]::-moz-range-thumb{
 .wt-row{display:flex;align-items:center;gap:8px}
 .wt-num{width:68px;padding:5px 8px;text-align:center;font-weight:700;font-size:0.84rem;min-height:36px}
 
-/* Progressive "Load More" Control */
-.load-more-wrap{
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  padding:14px 0 4px;
+/* Section Sub-Tabs */
+.sub-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  padding:6px;border-radius:16px;
+  background:var(--surface2);border:1px solid var(--border);
+  margin-bottom:-16px;
 }
-.load-more-btn{
-  background:var(--surface);color:var(--accent-deep);border:1.5px dashed var(--border-strong);
-  border-radius:999px;padding:12px 24px;font-size:0.88rem;font-weight:750;
-  box-shadow:var(--shadow);
+.sub-tab-btn{
+  flex:0 0 auto;background:transparent;color:var(--muted);
+  border-radius:11px;padding:7px 14px;font-size:0.82rem;font-weight:700;
+  border:1px solid transparent;white-space:nowrap;min-height:36px;
+  transition:background 0.16s ease,color 0.16s ease,border-color 0.16s ease,box-shadow 0.16s ease;
 }
-.load-more-btn:hover{background:var(--accent-soft);border-color:var(--accent);opacity:1}
-.load-more-links{display:flex;gap:16px;font-size:0.8rem}
-.text-btn{background:transparent;color:var(--muted);padding:4px 8px;font-size:0.8rem;font-weight:700;min-height:32px}
-.text-btn:hover{color:var(--accent-deep);background:transparent;text-decoration:underline;opacity:1}
+.sub-tab-btn:hover{background:var(--surface);color:var(--text);opacity:1}
+.sub-tab-btn.on{
+  background:var(--surface);color:var(--accent-deep);
+  border-color:var(--border-strong);
+  box-shadow:0 2px 8px rgba(34,60,44,0.08);
+}
+:root[data-theme="dark"] .sub-tab-btn.on{
+  box-shadow:0 2px 10px rgba(0,0,0,0.28);
+}
 
 /* 5 Friend Slots Grid */
 .friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -460,8 +468,6 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
   display:flex;flex-direction:column;gap:8px;
 }
 .gap-q-en{font-weight:700;font-size:0.92rem;color:var(--text);line-height:1.4}
-.gap-q-hi{font-size:0.86rem;color:var(--sky);font-weight:600;line-height:1.45}
-:root[data-theme="dark"] .gap-q-hi{color:var(--sky)}
 .gap-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .gap-chip{
   background:var(--surface);color:var(--muted);border:1px solid var(--border);
@@ -493,9 +499,11 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
   input[type="range"]::-webkit-slider-thumb{width:26px;height:26px}
   input[type="range"]::-moz-range-thumb{width:26px;height:26px}
   .cat-cling{right:10px;top:-28px;width:86px;height:86px}
+  .sub-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sub-tabs::-webkit-scrollbar{display:none}
 }
 @media print{
-  .nav-wrap,.header-actions,.load-more-wrap,.add-row,button,.modal-backdrop,.cat-dangle-anchor{display:none !important}
+  .nav-wrap,.sub-tabs,.header-actions,.add-row,button,.modal-backdrop,.cat-dangle-anchor{display:none !important}
   .print-only-stage{display:flex !important;flex-direction:column;gap:24px}
   body{background:#ffffff;color:#111111}
   .card{box-shadow:none;break-inside:avoid;border:1px solid #d2dcd4}
@@ -591,7 +599,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
 (function(){
   "use strict";
 
-  var STORAGE_KEY = "uhv-meadow-final-v11";
+  var STORAGE_KEY = "uhv-meadow-final-v12";
   var STEP1_OPTS = ["Studying","Doing internship","Practicing","Attending coaching","Doing articleship","Doing MBA","Researching","Painting"];
   var STEP2_OPTS = ["Engineer","Doctor","Farmer","IAS Officer","Lawyer","Businessman","Scientist","Artist"];
   var STEP3_OPTS = ["Get Money","Earn Name, Fame","Do Research, Innovation","Take care of your parents","Make your family/nation proud","Gain Expertise in area of your choice","Earn your living well","Live with Self Respect","Get Power in society","Earn Respect","Get Satisfaction"];
@@ -649,8 +657,8 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
         {id: uid(), name: "Focus", improve: "Work in distraction-free blocks.", rating: 3, weight: 50}
       ],
       concernItems: [
-        {id: uid(), name: "Concerns (चिंता)", rating: 3, weight: 50, items: ["Balancing academics and personal well-being"]},
-        {id: uid(), name: "Questions (जिज्ञासा)", rating: 3, weight: 50, items: ["What makes a life truly fulfilling?"]}
+        {id: uid(), name: "Concerns", rating: 3, weight: 50, items: ["Balancing academics and personal well-being"]},
+        {id: uid(), name: "Questions", rating: 3, weight: 50, items: ["What makes a life truly fulfilling?"]}
       ],
       efforts: [],
       resolve: []
@@ -739,10 +747,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       {id: "w3", name: "Inconsistent Routine", improve: "Follow a realistic daily schedule and review it each evening.", rating: 4, weight: 30}
     ];
     me.concernItems = [
-      {id: "c1", name: "Concerns (चिंता)", rating: 3, weight: 30, items: ["Managing academic responsibilities", "Maintaining balance between work and personal life"]},
-      {id: "c2", name: "Fears (भय)", rating: 2, weight: 20, items: ["Not making the most of opportunities", "Uncertainty about future decisions"]},
-      {id: "c3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["Choosing between competing priorities", "Understanding which goals matter most to me"]},
-      {id: "c4", name: "Questions (जिज्ञासा)", rating: 4, weight: 25, items: ["What does a fulfilling life mean to me?", "How can I turn good intentions into consistent action?"]}
+      {id: "c1", name: "Concerns", rating: 3, weight: 30, items: ["Managing academic responsibilities", "Maintaining balance between work and personal life"]},
+      {id: "c2", name: "Fears", rating: 2, weight: 20, items: ["Not making the most of opportunities", "Uncertainty about future decisions"]},
+      {id: "c3", name: "Confusions", rating: 3, weight: 25, items: ["Choosing between competing priorities", "Understanding which goals matter most to me"]},
+      {id: "c4", name: "Questions", rating: 4, weight: 25, items: ["What does a fulfilling life mean to me?", "How can I turn good intentions into consistent action?"]}
     ];
     me.efforts = [
       "Set clear, realistic weekly priorities.",
@@ -802,10 +810,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       {id: "vw3", name: "Speaking Up", improve: "Take part in one class discussion every week.", rating: 3, weight: 30}
     ];
     f1.concernItems = [
-      {id: "vc1", name: "Concerns (चिंता)", rating: 3, weight: 30, items: ["Keeping up with both law readings and technical topics","Managing time across semester deadlines"]},
-      {id: "vc2", name: "Fears (भय)", rating: 2, weight: 20, items: ["Falling behind in a demanding programme"]},
-      {id: "vc3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["How much to focus on technology versus law"]},
-      {id: "vc4", name: "Questions (जिज्ञासा)", rating: 3, weight: 25, items: ["What does a meaningful career in AI and law look like?"]}
+      {id: "vc1", name: "Concerns", rating: 3, weight: 30, items: ["Keeping up with both law readings and technical topics","Managing time across semester deadlines"]},
+      {id: "vc2", name: "Fears", rating: 2, weight: 20, items: ["Falling behind in a demanding programme"]},
+      {id: "vc3", name: "Confusions", rating: 3, weight: 25, items: ["How much to focus on technology versus law"]},
+      {id: "vc4", name: "Questions", rating: 3, weight: 25, items: ["What does a meaningful career in AI and law look like?"]}
     ];
     f1.efforts = ["Follow a weekly study plan.","Ask professors and seniors for guidance.","Read and write a little every day."];
     f1.resolve = ["Concerns: break readings into daily targets","Confusions: talk to seniors in technology law"];
@@ -855,10 +863,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       {id: "sw3", name: "Distractions", improve: "Use dedicated focus blocks for resume and skill building.", rating: 4, weight: 35}
     ];
     f2.concernItems = [
-      {id: "sc1", name: "Concerns (चिंता)", rating: 4, weight: 35, items: ["Securing the right placement or next step after graduation","Balancing final-semester academics with career prep"]},
-      {id: "sc2", name: "Fears (भय)", rating: 3, weight: 20, items: ["Making a rushed career choice without clarity"]},
-      {id: "sc3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["Entering the workforce immediately vs. pursuing an MBA"]},
-      {id: "sc4", name: "Questions (जिज्ञासा)", rating: 3, weight: 20, items: ["What work environment will help me learn and grow fastest?"]}
+      {id: "sc1", name: "Concerns", rating: 4, weight: 35, items: ["Securing the right placement or next step after graduation","Balancing final-semester academics with career prep"]},
+      {id: "sc2", name: "Fears", rating: 3, weight: 20, items: ["Making a rushed career choice without clarity"]},
+      {id: "sc3", name: "Confusions", rating: 3, weight: 25, items: ["Entering the workforce immediately vs. pursuing an MBA"]},
+      {id: "sc4", name: "Questions", rating: 3, weight: 20, items: ["What work environment will help me learn and grow fastest?"]}
     ];
     f2.efforts = ["Follow a structured weekly plan for academics and career prep.","Seek advice from faculty, alumni and working professionals.","Stay consistent with health, sleep and reflection."];
     f2.resolve = ["Concerns: break placement prep into daily milestones","Confusions: compare paths with MBA and industry alumni"];
@@ -897,19 +905,19 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     }, 220);
   }
 
-  // Navigation, Progressive Disclosure & Single-Chibi Active Tracker
+  // Navigation, Sub-Tabs & Single-Chibi Active Tracker
   var currentTab = "profile"; // profile | fulfilling | growth | friends
   var activeFriendId = null;
   var friendSubTab = "profile"; // profile | fulfilling | growth
-  var revealMap = {};
+  var subTabMap = {};
   var activeSliderCat = "happinessScore"; // happinessScore | clarityScore
   var activeScoreCat = "effort"; // effort | concern
 
-  function getRevealKey(){
+  function getSubTabKey(){
     return activeFriendId ? ("f:" + activeFriendId + ":" + friendSubTab) : ("m:" + currentTab);
   }
-  function getRevealedCount(){ return revealMap[getRevealKey()] || 1; }
-  function setRevealedCount(n){ revealMap[getRevealKey()] = n; }
+  function getSubTabIndex(){ return subTabMap[getSubTabKey()] || 0; }
+  function setSubTabIndex(n){ subTabMap[getSubTabKey()] = n; }
 
   function getPerson(pid){
     if (pid === "me") return state.me;
@@ -1224,7 +1232,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       }
     }
     if (cPos){
-      var showC = activeScoreCat === "concern";
+      var showC = !ePos || activeScoreCat === "concern";
       cPos.classList.toggle("hidden-cat", !showC);
       if (kind === "concern"){
         cPos.style.left = clamp(pct, 10, 90) + "%";
@@ -1329,10 +1337,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     var cAsp = '<section class="card">' +
       '<div class="card-head"><h2 class="card-title"><span class="ico">&#10023;</span> Aspirations, Expectations &amp; Hopes</h2></div>' +
       '<div class="two-col">' +
-        '<div class="sub-box"><h3>My Aspirations (चाहना)</h3>' + buildEditableListHTML(p.aspirations, pid, "aspirations", "Add aspiration...") + '</div>' +
-        '<div class="sub-box"><h3>Family Expectations (अपेक्षा)</h3>' + buildEditableListHTML(p.family, pid, "family", "Add expectation...") + '</div>' +
-        '<div class="sub-box"><h3>Friends&#39; Expectations (अपेक्षा)</h3>' + buildEditableListHTML(p.friendsExp, pid, "friendsExp", "Add expectation...") + '</div>' +
-        '<div class="sub-box"><h3>Hopes of the Nation (आशा)</h3>' + buildEditableListHTML(p.nation, pid, "nation", "Add hope...") + '</div>' +
+        '<div class="sub-box"><h3>My Aspirations</h3>' + buildEditableListHTML(p.aspirations, pid, "aspirations", "Add aspiration...") + '</div>' +
+        '<div class="sub-box"><h3>Family Expectations</h3>' + buildEditableListHTML(p.family, pid, "family", "Add expectation...") + '</div>' +
+        '<div class="sub-box"><h3>Friends&#39; Expectations</h3>' + buildEditableListHTML(p.friendsExp, pid, "friendsExp", "Add expectation...") + '</div>' +
+        '<div class="sub-box"><h3>Hopes of the Nation</h3>' + buildEditableListHTML(p.nation, pid, "nation", "Add hope...") + '</div>' +
       '</div>' +
     '</section>';
     cards.push({label: "Aspirations & Expectations", html: cAsp});
@@ -1403,26 +1411,20 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     var rows = [
       {
         lEn: "Do we want to be happy?",
-        lHi: "क्या हम सुखी होना चाहते हैं?",
         lField: "wantHappy",
         rEn: "Are we happy?",
-        rHi: "क्या हम सुखी हैं?",
         rField: "areHappy"
       },
       {
         lEn: "Do we want to be prosperous?",
-        lHi: "क्या हम समृद्ध होना चाहते हैं?",
         lField: "wantProsperous",
         rEn: "Are we prosperous?",
-        rHi: "क्या हम समृद्ध हैं?",
         rField: "areProsperous"
       },
       {
         lEn: "Do we want the continuity of happiness and prosperity?",
-        lHi: "क्या हम सुख, समृद्धि की निरंतरता चाहते हैं?",
         lField: "wantContinuity",
         rEn: "Is there continuity of our happiness and prosperity?",
-        rHi: "क्या हमारे सुख, समृद्धि की निरंतरता है?",
         rField: "hasContinuity"
       }
     ];
@@ -1431,12 +1433,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       return '<div class="gap-pair">' +
         '<div class="gap-cell">' +
           '<div class="gap-q-en">' + esc(row.lEn) + '</div>' +
-          '<div class="gap-q-hi">' + esc(row.lHi) + '</div>' +
           buildGapChipRow(pid, row.lField, g[row.lField], wantOpts) +
         '</div>' +
         '<div class="gap-cell">' +
           '<div class="gap-q-en">' + esc(row.rEn) + '</div>' +
-          '<div class="gap-q-hi">' + esc(row.rHi) + '</div>' +
           buildGapChipRow(pid, row.rField, g[row.rField], stateOpts) +
         '</div>' +
       '</div>';
@@ -1552,10 +1552,10 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     var cGap = buildGapExplorationCardHTML(p, pid);
 
     return [
-      {label: "Fulfillment Spectrum & Clarity", html: c1},
-      {label: "Aspiration vs. State of Being (Gap)", html: cGap},
-      {label: "4-Step Path Dropdowns", html: c2},
-      {label: "Pause & Think Reflections", html: c3}
+      {label: "Spectrum & Clarity", html: c1},
+      {label: "Aspiration vs. State of Being", html: cGap},
+      {label: "4-Step Path", html: c2},
+      {label: "Pause & Think", html: c3}
     ];
   }
 
@@ -1568,7 +1568,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     var pct = clamp((w.avg / 5) * 100, 0, 100);
     var moodObj = isEffort ? getEffortMood(w.avg) : getConcernMood(w.avg);
     var sp = getSpectrumInfo(p.happinessScore);
-    var showCat = (isEffort && activeScoreCat === "effort") || (!isEffort && activeScoreCat === "concern");
+    var showCat = true;
 
     var syncBanner = "";
     if (!isEffort && (sp.route === "concerns" || sp.route === "both")){
@@ -1695,27 +1695,25 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     ];
   }
 
-  // Progressive Disclosure Wrapper
-  function renderProgressiveCards(cards){
-    var shown = Math.min(cards.length, Math.max(1, getRevealedCount()));
-    var out = "";
-    for (var i = 0; i < shown; i++) out += cards[i].html;
-    var remaining = cards.length - shown;
-    if (remaining > 0){
-      out += '<div class="load-more-wrap">' +
-        '<button type="button" class="load-more-btn" data-load-more="1">+ Load more &middot; ' + esc(cards[shown].label) + ' (' + remaining + ' remaining)</button>' +
-        '<div class="load-more-links">' +
-          '<button type="button" class="text-btn" data-load-all="' + cards.length + '">Show all sections</button>' +
-          (shown > 1 ? '<button type="button" class="text-btn" data-load-less="1">Show less</button>' : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="print-only-stage">';
-      for (var j = shown; j < cards.length; j++) out += cards[j].html;
-      out += '</div>';
-    } else if (cards.length > 1){
-      out += '<div class="load-more-wrap"><button type="button" class="text-btn" data-load-less="1">&#8593; Collapse back to minimal view</button></div>';
+  // Section Sub-Tabs Wrapper
+  function renderSubTabbedCards(cards){
+    if (!cards || !cards.length) return "";
+    var activeIdx = getSubTabIndex();
+    if (activeIdx < 0 || activeIdx >= cards.length) activeIdx = 0;
+    var bar = "";
+    if (cards.length > 1){
+      bar = '<div class="sub-tabs" role="tablist" aria-label="Section sub-tabs">' +
+        cards.map(function(card, idx){
+          var on = idx === activeIdx;
+          return '<button type="button" role="tab" aria-selected="' + on + '" class="sub-tab-btn' + (on ? ' on' : '') + '" data-subtab="' + idx + '">' + esc(card.label) + '</button>';
+        }).join("") +
+      '</div>';
     }
-    return out;
+    var printRest = "";
+    for (var j = 0; j < cards.length; j++){
+      if (j !== activeIdx) printRest += cards[j].html;
+    }
+    return bar + cards[activeIdx].html + (printRest ? ('<div class="print-only-stage">' + printRest + '</div>') : "");
   }
 
   // TAB 4: Exactly 5 Friend Slots
@@ -1749,7 +1747,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       var cards = friendSubTab === "profile"
         ? getProfileCards(f, f.id)
         : (friendSubTab === "fulfilling" ? getFulfillingCards(f, f.id) : getGrowthCards(f, f.id));
-      return headerCard + renderProgressiveCards(cards);
+      return headerCard + renderSubTabbedCards(cards);
     }
 
     var cardsHtml = state.friends.map(function(f, idx){
@@ -1815,9 +1813,9 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     try {
       renderNav();
       var body = "";
-      if (currentTab === "profile") body = renderProgressiveCards(getProfileCards(state.me, "me"));
-      else if (currentTab === "fulfilling") body = renderProgressiveCards(getFulfillingCards(state.me, "me"));
-      else if (currentTab === "growth") body = renderProgressiveCards(getGrowthCards(state.me, "me"));
+      if (currentTab === "profile") body = renderSubTabbedCards(getProfileCards(state.me, "me"));
+      else if (currentTab === "fulfilling") body = renderSubTabbedCards(getFulfillingCards(state.me, "me"));
+      else if (currentTab === "growth") body = renderSubTabbedCards(getGrowthCards(state.me, "me"));
       else body = renderFriendsTab();
 
       var saveHint = storageOk ? "Auto-saved in browser" : "Session mode (sandboxed preview)";
@@ -2007,18 +2005,12 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       var target = btn.getAttribute("data-goto-tab");
       if (activeFriendId) friendSubTab = target;
       else currentTab = target;
+      setSubTabIndex(0);
       render();
       window.scrollTo(0, 0);
-    } else if (btn.hasAttribute("data-load-more")){
-      setRevealedCount(getRevealedCount() + 1);
+    } else if (btn.hasAttribute("data-subtab")){
+      setSubTabIndex(Number(btn.getAttribute("data-subtab")) || 0);
       render();
-    } else if (btn.hasAttribute("data-load-all")){
-      setRevealedCount(Number(btn.getAttribute("data-load-all")) || 10);
-      render();
-    } else if (btn.hasAttribute("data-load-less")){
-      setRevealedCount(1);
-      render();
-      window.scrollTo(0, 0);
     } else if (btn.hasAttribute("data-add-detail")){
       var pidD = btn.getAttribute("data-add-detail");
       var lblEl = qs("#custLbl_" + pidD), valEl = qs("#custVal_" + pidD);
