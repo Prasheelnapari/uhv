@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3eb">
+<title>Universal Human Values Assignment</title>
+<style>
+:root{
+  --bg-top:#dce7ea;
+  --bg-mid:#f4f2e8;
+  --bg-bot:#e7efe1;
+  --surface:#fcfbf7;
+  --surface2:#f1f4ec;
+  --surface3:#f6f8f2;
+  --text:#1e3326;
+  --muted:#5e7365;
+  --accent:#467353;
+  --accent-deep:#2c5238;
+  --accent-soft:#e3efe6;
+  --on-accent:#ffffff;
+  --coral:#d96b4e;
+  --coral-soft:#fcece7;
+  --coral-text:#8d3b25;
+  --gold:#c59b2d;
+  --gold-soft:#fbf3dc;
+  --gold-text:#765911;
+  --sky:#6189ae;
+  --sky-soft:#e8f1f8;
+  --lavender:#877fac;
+  --lavender-soft:#f0eef8;
+  --border:#dbe5dc;
+  --border-strong:#c4d4c6;
+  --shadow:0 8px 28px rgba(34,60,44,0.06);
+  --radius:22px;
+  --serif:Georgia,"Palatino Linotype","Book Antiqua",Palatino,"Times New Roman",serif;
+  --sans:"Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,"Nirmala UI","Noto Sans Devanagari","Mangal",sans-serif;
+  --cat-ink:#141618;
+  --cat-stroke:none;
+  --cat-glow:none;
+}
+:root[data-theme="dark"]{
+  --bg-top:#131d19;
+  --bg-mid:#18231e;
+  --bg-bot:#15201b;
+  --surface:#1e2b25;
+  --surface2:#26362e;
+  --surface3:#22312a;
+  --text:#e7f0ea;
+  --muted:#9db3a5;
+  --accent:#7cb88f;
+  --accent-deep:#a9dab8;
+  --accent-soft:#243b2e;
+  --on-accent:#102317;
+  --coral:#e58b73;
+  --coral-soft:#3a241f;
+  --coral-text:#f7c5b8;
+  --gold:#e0be66;
+  --gold-soft:#38301d;
+  --gold-text:#f3dca0;
+  --sky:#8db4d6;
+  --sky-soft:#1f303e;
+  --lavender:#b5add8;
+  --lavender-soft:#2c283d;
+  --border:#2e4237;
+  --border-strong:#3d5548;
+  --shadow:0 10px 32px rgba(0,0,0,0.34);
+  --cat-ink:#141618;
+  --cat-stroke:#d8e3dc;
+  --cat-glow:drop-shadow(0 0 6px rgba(220,236,225,0.35));
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;
+  min-height:100%;
+  overflow-x:hidden;
+  background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 44%,var(--bg-bot) 100%) fixed;
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-deep);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+
+/* 5px Painterly Meadow Hairline */
+.painterly-bar{
+  height:5px;width:100%;
+  background:linear-gradient(90deg,#6189ae 0%,#8db697 25%,#d4ad3f 50%,#d96b4e 75%,#877fac 100%);
+}
+
+/* Impressionist Wildflower Meadow Header */
+header{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(214,230,234,0.85) 0%,rgba(244,242,232,0.82) 55%,rgba(217,232,213,0.92) 100%);
+  border-bottom:1px solid var(--border);
+  padding:calc(32px + env(safe-area-inset-top, 0px)) 20px 30px;
+}
+:root[data-theme="dark"] header{
+  background:linear-gradient(180deg,rgba(22,36,34,0.95) 0%,rgba(26,40,34,0.92) 58%,rgba(24,42,32,0.96) 100%);
+}
+.header-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:0.92;
+}
+.header-inner{position:relative;z-index:2;max-width:820px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{
+  font-size:0.71rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent-deep);background:rgba(252,251,247,0.88);border:1px solid var(--border);
+  padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px);
+}
+:root[data-theme="dark"] .eyebrow{background:rgba(30,43,37,0.86)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(1.75rem,4vw,2.45rem);
+  line-height:1.15;margin:0 0 10px;
+  letter-spacing:-0.015em;font-weight:700;
+  color:var(--text);
+}
+.hero-sub{margin:0;color:var(--muted);font-size:0.96rem;max-width:620px;line-height:1.6}
+
+/* Buttons */
+button{
+  border:0;border-radius:13px;padding:10px 16px;font:inherit;font-size:0.86rem;font-weight:700;
+  cursor:pointer;background:var(--accent);color:var(--on-accent);
+  min-height:40px;
+  transition:opacity 0.16s ease,transform 0.12s ease,background 0.16s ease,border-color 0.16s ease;
+}
+button:hover{opacity:0.92}
+button:active{transform:scale(0.98)}
+button.soft{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+button.soft:hover{background:var(--surface2)}
+button.tint{background:var(--accent-soft);color:var(--accent-deep)}
+button.coral{background:var(--coral-soft);color:var(--coral-text)}
+button.xs{padding:6px 12px;font-size:0.78rem;border-radius:10px;min-height:34px}
+button.icon-del{
+  background:transparent;color:var(--muted);padding:2px 8px;font-size:0.9rem;border-radius:8px;
+  font-weight:700;min-height:30px;min-width:30px;
+}
+button.icon-del:hover{background:var(--coral-soft);color:var(--coral-text);opacity:1}
+
+/* Streamlined 4-Tab Nav */
+.nav-wrap{
+  background:rgba(252,251,247,0.92);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(8px);
+}
+:root[data-theme="dark"] .nav-wrap{background:rgba(30,43,37,0.92)}
+.nav{
+  max-width:820px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;
+  padding:12px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{
+  flex:0 0 auto;background:transparent;color:var(--muted);
+  border-radius:999px;padding:8px 16px;font-size:0.88rem;font-weight:700;
+  border:1px solid transparent;white-space:nowrap;min-height:40px;
+}
+.nav-btn:hover{background:var(--surface2);color:var(--text);opacity:1}
+.nav-btn.on{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--border-strong)}
+
+/* Centered Airy Editorial Container */
+main{max-width:820px;margin:38px auto 84px;padding:0 20px}
+.view-stack{display:flex;flex-direction:column;gap:38px;animation:fadeSlide 0.22s ease-out}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.status-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:-18px}
+.hint{font-size:0.82rem;color:var(--muted)}
+
+/* Cards with generous negative space & room for clinging/peeking chibi cat */
+.card{
+  position:relative;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:34px 36px;box-shadow:var(--shadow);
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.card-title{
+  font-family:var(--serif);
+  display:flex;align-items:center;gap:12px;margin:0;
+  font-size:1.25rem;font-weight:700;letter-spacing:-0.01em;
+}
+.ico{
+  width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:var(--accent-deep);font-size:1rem;flex:0 0 36px;font-family:var(--sans);
+}
+.ico.coral{background:var(--coral-soft);color:var(--coral-text)}
+.ico.lavender{background:var(--lavender-soft);color:var(--lavender)}
+.ico.sky{background:var(--sky-soft);color:var(--sky)}
+.ico.gold{background:var(--gold-soft);color:var(--gold-text)}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;
+  padding:4px 12px;font-size:0.76rem;font-weight:750;
+  background:var(--accent-soft);color:var(--accent-deep);
+}
+.pill.coral{background:var(--coral-soft);color:var(--coral-text)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-text)}
+.pill.lavender{background:var(--lavender-soft);color:var(--lavender)}
+.pill.sky{background:var(--sky-soft);color:var(--sky)}
+
+/* Single Minimalist Ink-Doodle Black Chibi Cat Positioning */
+.cat-cling{
+  position:absolute;top:-30px;right:20px;width:96px;height:96px;
+  pointer-events:none;z-index:5;filter:var(--cat-glow);
+}
+.cat-peek{
+  position:absolute;top:-40px;right:26px;width:92px;height:66px;
+  pointer-events:none;z-index:5;filter:var(--cat-glow);
+}
+.cat-dangle-anchor{
+  position:relative;width:100%;height:74px;margin-top:4px;pointer-events:none;overflow:visible;
+}
+.cat-dangle-pos{
+  position:absolute;top:-8px;left:50%;
+  transform:translateX(-50%);
+  transform-origin:50% 0%;
+  width:84px;height:82px;
+  transition:opacity 0.2s ease;
+  filter:var(--cat-glow);
+}
+.cat-dangle-pos.hidden-cat{opacity:0;visibility:hidden}
+.cat-pendulum{
+  width:84px;height:82px;
+  transform-origin:50% 6px;
+  will-change:transform;
+}
+.cat-tail{
+  transform-origin:66px 66px;
+  animation:tailSwish 3.4s ease-in-out infinite;
+}
+@keyframes tailSwish{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(9deg)}
+}
+
+/* Profile Details */
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.detail-item{display:flex;flex-direction:column;gap:3px;min-width:0}
+.detail-item.full{grid-column:1 / -1}
+.detail-label{
+  font-size:0.71rem;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.detail-val{font-size:0.95rem;font-weight:650;overflow-wrap:anywhere}
+
+/* Custom Inline Inputs */
+.add-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.add-row input,.add-row select,.add-row textarea{flex:1;min-width:140px}
+input[type="text"],input[type="number"],select,textarea{
+  border:1px solid var(--border);border-radius:12px;background:var(--surface3);
+  color:var(--text);padding:9px 13px;font:inherit;font-size:0.92rem;min-height:42px;
+  transition:border-color 0.15s ease,background 0.15s ease;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+textarea{min-height:78px;resize:vertical;width:100%}
+
+/* Lists */
+.clean-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.clean-list li{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:11px 15px;border-radius:14px;background:var(--surface3);border:1px solid var(--border);
+  font-size:0.92rem;
+}
+.clean-list li span{flex:1;min-width:0}
+
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sub-box{background:var(--surface3);border:1px solid var(--border);border-radius:18px;padding:20px}
+.sub-box h3{
+  font-family:var(--serif);
+  margin:0 0 14px;font-size:0.98rem;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+
+/* Stage 4 Spectrum & Clarity Sliders */
+.spectrum-panel{
+  border-radius:20px;padding:24px 26px;border:1px solid var(--border);
+  background:var(--accent-soft);transition:background 0.25s ease,border-color 0.25s ease;
+}
+.spectrum-panel.zone-mixed{background:var(--gold-soft);border-color:var(--gold)}
+.spectrum-panel.zone-low{background:var(--coral-soft);border-color:var(--coral)}
+.spectrum-score{font-family:var(--serif);font-size:1.65rem;font-weight:700;line-height:1.2}
+.spectrum-meta{font-size:0.87rem;color:var(--muted);margin-top:5px}
+
+.slider-block{margin-top:20px;position:relative}
+.slider-labels{display:flex;justify-content:space-between;font-size:0.75rem;font-weight:750;color:var(--muted);margin-bottom:8px;gap:8px}
+
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:11px;border-radius:999px;
+  background:var(--border-strong);outline:none;cursor:pointer;touch-action:pan-y;
+}
+input[type="range"].spectrum-range{
+  height:13px;
+  background:linear-gradient(90deg,#d96b4e 0%,#d4ad3f 50%,#467353 100%);
+}
+input[type="range"].clarity-range{
+  height:13px;
+  background:linear-gradient(90deg,#d96b4e 0%,#877fac 48%,#467353 100%);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--accent-deep);
+  box-shadow:0 2px 8px rgba(0,0,0,0.18);cursor:pointer;
+}
+input[type="range"]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--accent-deep);
+  box-shadow:0 2px 8px rgba(0,0,0,0.18);cursor:pointer;
+}
+
+/* Dynamic Jumbled Clarity Visualizer */
+.clarity-canvas-wrap{
+  margin-top:20px;border-radius:18px;background:var(--surface3);
+  border:1px solid var(--border);padding:16px;overflow:hidden;
+}
+.clarity-canvas-wrap svg{width:100%;height:auto;display:block}
+.consequence-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.consequence-item{
+  padding:13px 14px;border-radius:14px;background:var(--surface3);
+  border:1px solid var(--border);font-size:0.82rem;line-height:1.45;
+  transition:background 0.2s ease,border-color 0.2s ease;
+}
+.consequence-item.active-warn{background:var(--coral-soft);border-color:var(--coral);color:var(--coral-text)}
+.consequence-item.active-good{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+.consequence-item strong{display:block;font-size:0.75rem;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+
+/* Sync Banners */
+.sync-banner{
+  padding:15px 18px;border-radius:16px;border:1px solid var(--accent);
+  background:var(--accent-soft);color:var(--accent-deep);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.sync-banner.gold{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-text)}
+.sync-banner.coral{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-text)}
+.sync-banner h4{margin:0 0 3px;font-size:0.94rem}
+.sync-banner p{margin:0;font-size:0.83rem;opacity:0.92}
+
+/* 4-Step Flow */
+.flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step-card{
+  background:var(--surface3);border:1px solid var(--border);border-radius:18px;
+  padding:18px;display:flex;flex-direction:column;gap:10px;
+}
+.step-card.goal{background:var(--accent-soft);border-color:var(--accent)}
+.step-kicker{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.step-card h4{font-family:var(--serif);margin:0;font-size:0.98rem}
+
+/* Weighted Scoreboard & Proportional Bars (No Pie Charts) */
+.gauge-box{
+  background:var(--surface3);border:1px solid var(--border);border-radius:18px;
+  padding:22px;margin-bottom:22px;
+}
+.gauge-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.gauge-num{font-family:var(--serif);font-size:1.75rem;font-weight:700;letter-spacing:-0.015em}
+.gauge-track-wrap{position:relative}
+.gauge-track{height:14px;border-radius:999px;background:var(--border);overflow:hidden}
+.gauge-fill{height:100%;border-radius:999px;background:var(--accent);transition:width 0.18s ease}
+.gauge-fill.coral{background:var(--coral)}
+
+.prop-wrap{margin-top:18px}
+.prop-label{display:flex;justify-content:space-between;font-size:0.75rem;font-weight:750;color:var(--muted);margin-bottom:7px;gap:8px;flex-wrap:wrap}
+.prop-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;background:var(--border)}
+.prop-seg{height:100%;transition:width 0.18s ease}
+.prop-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.legend-chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:700;
+  padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);
+}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.aspect-list{display:flex;flex-direction:column;gap:16px}
+.aspect-card{
+  background:var(--surface3);border:1px solid var(--border);border-radius:18px;padding:18px 20px;
+}
+.aspect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.aspect-name{font-weight:800;font-size:0.96rem;display:flex;align-items:center;gap:8px}
+.aspect-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini-meter{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:10px 0 14px}
+.mini-meter-fill{height:100%;border-radius:999px;transition:width 0.16s ease}
+.dual-sliders{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.slider-ctrl{display:flex;flex-direction:column;gap:6px}
+.slider-ctrl-head{display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;font-weight:700;color:var(--muted)}
+.wt-row{display:flex;align-items:center;gap:8px}
+.wt-num{width:68px;padding:5px 8px;text-align:center;font-weight:700;font-size:0.84rem;min-height:36px}
+
+/* Progressive "Load More" Control */
+.load-more-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:14px 0 4px;
+}
+.load-more-btn{
+  background:var(--surface);color:var(--accent-deep);border:1.5px dashed var(--border-strong);
+  border-radius:999px;padding:12px 24px;font-size:0.88rem;font-weight:750;
+  box-shadow:var(--shadow);
+}
+.load-more-btn:hover{background:var(--accent-soft);border-color:var(--accent);opacity:1}
+.load-more-links{display:flex;gap:16px;font-size:0.8rem}
+.text-btn{background:transparent;color:var(--muted);padding:4px 8px;font-size:0.8rem;font-weight:700;min-height:32px}
+.text-btn:hover{color:var(--accent-deep);background:transparent;text-decoration:underline;opacity:1}
+
+/* 5 Friend Slots Grid */
+.friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.friend-card{
+  background:var(--surface3);border:1px solid var(--border);border-radius:18px;
+  padding:20px;text-align:left;color:var(--text);
+  display:flex;flex-direction:column;gap:14px;min-height:132px;
+}
+.friend-card.empty-slot{border-style:dashed;background:transparent}
+.friend-card:hover{border-color:var(--accent);background:var(--surface);opacity:1}
+.friend-top{display:flex;align-items:center;gap:14px}
+.slot-badge{
+  width:48px;height:48px;border-radius:15px;flex:0 0 48px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:1.05rem;
+  color:#ffffff;
+}
+.friend-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,30,22,0.56);display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:100;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(620px,100%);max-height:88vh;overflow:auto;background:var(--surface);
+  border:1px solid var(--border);border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,0.3);
+}
+.modal-head{
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);
+}
+.modal-body{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:0.78rem;font-weight:750;color:var(--muted)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
+
+.print-only-stage{display:none}
+footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px;padding:0 16px}
+
+@media (max-width:720px){
+  header{padding:calc(38px + env(safe-area-inset-top, 0px)) 16px 26px}
+  main{margin:28px auto 64px;padding:0 14px}
+  .view-stack{gap:32px}
+  .card{padding:26px 20px}
+  .two-col,.flow-grid,.consequence-list,.dual-sliders,.friend-grid,.details-grid{grid-template-columns:1fr}
+  input[type="text"],input[type="number"],select,textarea{font-size:16px}
+  input[type="range"]::-webkit-slider-thumb{width:26px;height:26px}
+  input[type="range"]::-moz-range-thumb{width:26px;height:26px}
+  .cat-cling{right:10px;top:-28px;width:86px;height:86px}
+}
+@media print{
+  .nav-wrap,.header-actions,.load-more-wrap,.add-row,button,.modal-backdrop,.cat-dangle-anchor{display:none !important}
+  .print-only-stage{display:flex !important;flex-direction:column;gap:24px}
+  body{background:#ffffff;color:#111111}
+  .card{box-shadow:none;break-inside:avoid;border:1px solid #d2dcd4}
+}
+</style>
+</head>
+<body>
+
+<div class="painterly-bar"></div>
+
+<header>
+  <!-- Subtle Impressionist Wildflower Meadow & Poplars SVG Art -->
+  <svg class="header-art" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9dde5" stop-opacity="0.55"/>
+        <stop offset="55%" stop-color="#f4f2e8" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#c7dec8" stop-opacity="0.65"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="320" fill="url(#skyWash)"/>
+    <!-- Soft painterly clouds -->
+    <ellipse cx="760" cy="68" rx="180" ry="44" fill="#ffffff" opacity="0.46"/>
+    <ellipse cx="960" cy="88" rx="150" ry="38" fill="#ffffff" opacity="0.38"/>
+    <ellipse cx="420" cy="64" rx="140" ry="34" fill="#ffffff" opacity="0.34"/>
+    <!-- Left poplar silhouettes -->
+    <g opacity="0.22" fill="#3e664b">
+      <path d="M58 290 C 32 220, 38 110, 68 38 C 96 108, 102 220, 78 290 Z"/>
+      <path d="M122 290 C 102 228, 108 135, 130 74 C 154 135, 158 228, 140 290 Z"/>
+      <path d="M174 290 C 160 245, 165 178, 180 132 C 194 178, 198 245, 186 290 Z"/>
+    </g>
+    <!-- Soft meadow horizon hills -->
+    <path d="M0 246 Q 280 218, 600 242 T 1200 232 L 1200 320 L 0 320 Z" fill="#9fc0a4" opacity="0.32"/>
+    <path d="M0 272 Q 360 250, 740 270 T 1200 260 L 1200 320 L 0 320 Z" fill="#7da687" opacity="0.28"/>
+    <!-- Dappled wildflower brushstroke dots -->
+    <g opacity="0.58">
+      <ellipse cx="148" cy="276" rx="3.5" ry="6" fill="#d96b4e"/>
+      <ellipse cx="220" cy="262" rx="4" ry="5.5" fill="#d4ad3f"/>
+      <ellipse cx="290" cy="286" rx="3.2" ry="5.8" fill="#6189ae"/>
+      <ellipse cx="385" cy="270" rx="3.8" ry="6" fill="#d4ad3f"/>
+      <ellipse cx="470" cy="288" rx="3.5" ry="5.5" fill="#d96b4e"/>
+      <ellipse cx="560" cy="266" rx="3.2" ry="6" fill="#877fac"/>
+      <ellipse cx="645" cy="282" rx="4" ry="5.5" fill="#d4ad3f"/>
+      <ellipse cx="740" cy="274" rx="3.5" ry="6" fill="#d96b4e"/>
+      <ellipse cx="835" cy="288" rx="3.6" ry="5.5" fill="#6189ae"/>
+      <ellipse cx="925" cy="268" rx="4" ry="5.8" fill="#d4ad3f"/>
+      <ellipse cx="1030" cy="284" rx="3.4" ry="6" fill="#d96b4e"/>
+      <ellipse cx="1115" cy="270" rx="3.6" ry="5.6" fill="#877fac"/>
+    </g>
+  </svg>
+
+  <div class="header-inner">
+    <div class="top-bar">
+      <span class="eyebrow">Universal Human Values &middot; Self-Exploration</span>
+      <div class="header-actions">
+        <button id="printBtn" class="soft" type="button">Print / PDF</button>
+        <button id="themeBtn" class="soft" type="button">&#9790; Moonlit Meadow</button>
+      </div>
+    </div>
+    <h1 class="hero-title">Universal Human Values Assignment</h1>
+    <p class="hero-sub">A calm, interactive reflection on basic aspirations, clarity of path, weighted daily efforts, concerns, and peer perspectives.</p>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav" id="mainNav" role="tablist" aria-label="Dashboard sections"></nav>
+</div>
+
+<main>
+  <div id="app">
+    <div class="card">
+      <h2 class="card-title"><span class="ico">&#9673;</span> Universal Human Values Assignment</h2>
+      <p><strong>Student:</strong> Napari Prasheel Kumar (2025148653) &middot; B.Tech CSE (Batch 2025–2029) &middot; GITAM Hyderabad</p>
+      <p><strong>Mentor:</strong> Prof. Chinmaya Prasad Padhy (Emp ID: 10225, Dept. of MECH)</p>
+      <p class="hint">Loading interactive dashboard&hellip; If previewing in a JavaScript-blocked viewer, download this HTML file and open it in Chrome, Edge, or Safari.</p>
+    </div>
+  </div>
+</main>
+
+<footer>Universal Human Values Assignment &middot; Napari Prasheel Kumar (2025148653)</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="modalTitle">Edit</strong>
+      <button class="soft xs" id="closeModalBtn" type="button">&#10005; Close</button>
+    </div>
+    <form id="modalForm" class="modal-body"></form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = "uhv-meadow-final-v10";
+  var STEP1_OPTS = ["Studying","Doing internship","Practicing","Attending coaching","Doing articleship","Doing MBA","Researching","Painting"];
+  var STEP2_OPTS = ["Engineer","Doctor","Farmer","IAS Officer","Lawyer","Businessman","Scientist","Artist"];
+  var STEP3_OPTS = ["Get Money","Earn Name, Fame","Do Research, Innovation","Take care of your parents","Make your family/nation proud","Gain Expertise in area of your choice","Earn your living well","Live with Self Respect","Get Power in society","Earn Respect","Get Satisfaction"];
+  var EFFORT_COLORS = ["#467353","#6189ae","#877fac","#c59b2d","#6aa07d","#d96b4e"];
+  var CONCERN_COLORS = ["#d96b4e","#c59b2d","#877fac","#6189ae","#bf7a88","#467353"];
+  var SLOT_COLORS = ["#467353","#6189ae","#c59b2d","#d96b4e","#877fac"];
+
+  function qs(sel){ return document.querySelector(sel); }
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function makePersonBase(id, slotNum, filled){
+    return {
+      id: id || uid(),
+      slotNum: slotNum || 0,
+      filled: filled !== false,
+      name: "", roll: "", branch: "", year: "", college: "", email: "", note: "",
+      customDetails: [],
+      am: [], want: [],
+      aspirations: [], family: [], friendsExp: [], nation: [],
+      achievements: [],
+      step1Choice: "Studying", step1Note: "",
+      step2Choice: "Engineer", step2Note: "",
+      step3Choice: "Gain Expertise in area of your choice", step3Note: "",
+      happinessScore: 76,
+      clarityScore: 72,
+      step4Note: "",
+      reflections: [],
+      weaknesses: [
+        {id: uid(), name: "Consistency", improve: "Keep a simple daily routine.", rating: 3, weight: 50},
+        {id: uid(), name: "Focus", improve: "Work in distraction-free blocks.", rating: 3, weight: 50}
+      ],
+      concernItems: [
+        {id: uid(), name: "Concerns (चिंता)", rating: 3, weight: 50, items: ["Balancing academics and personal well-being"]},
+        {id: uid(), name: "Questions (जिज्ञासा)", rating: 3, weight: 50, items: ["What makes a life truly fulfilling?"]}
+      ],
+      efforts: [],
+      resolve: []
+    };
+  }
+
+  function makeSeed(){
+    var me = makePersonBase("me", 0, true);
+    me.name = "Napari Prasheel Kumar";
+    me.roll = "2025148653";
+    me.branch = "B.Tech · CSE (GSCSE)";
+    me.year = "Batch 2025–2029";
+    me.college = "GITAM (Deemed to be University), Hyderabad";
+    me.email = "pnapari@student.gitam.edu";
+    me.mentor = {
+      name: "Chinmaya Prasad Padhy",
+      empId: "10225",
+      designation: "Professor",
+      department: "MECH",
+      email: "cpadhy@gitam.edu"
+    };
+    me.am = [
+      "A B.Tech Computer Science student at GITAM Hyderabad",
+      "Curious about how computers, software, and systems work",
+      "A learner who enjoys hands-on projects",
+      "Still building consistency in my daily routine"
+    ];
+    me.want = [
+      "A skilled software engineer who builds useful technology",
+      "Someone disciplined and consistent in daily habits",
+      "A dependable friend and good teammate",
+      "A person who contributes positively to society"
+    ];
+    me.aspirations = [
+      "Build strong foundations in software engineering and problem solving",
+      "Create meaningful technology projects that solve everyday problems",
+      "Maintain a balanced, disciplined and fulfilling student life"
+    ];
+    me.family = [
+      "Stay focused on academics and build a strong, independent career",
+      "Stay grounded, healthy and responsible in personal choices"
+    ];
+    me.friendsExp = [
+      "Be a loyal, supportive friend and reliable project teammate",
+      "Make time to stay connected and share honest encouragement"
+    ];
+    me.nation = [
+      "Be a responsible citizen",
+      "Use my education and abilities constructively",
+      "Contribute positively to my community"
+    ];
+    me.achievements = [
+      "Secured admission to B.Tech CSE at GITAM Hyderabad",
+      "Started building hands-on coding habits and technical projects",
+      "Took active steps toward self-reflection and structured personal growth"
+    ];
+    me.step1Choice = "Studying";
+    me.step1Note = "Attending classes, coding consistently, building projects, and managing daily routines.";
+    me.step2Choice = "Engineer";
+    me.step2Note = "Becoming a skilled, disciplined software engineer and dependable teammate.";
+    me.step3Choice = "Gain Expertise in area of your choice";
+    me.step3Note = "Building useful technology, securing a meaningful career, and financial stability.";
+    me.happinessScore = 82;
+    me.clarityScore = 76;
+    me.step4Note = "Living with continuous happiness, inner harmony, well-being, and the feeling of prosperity.";
+    me.reflections = [
+      {q: "Which one is my basic aspiration (1, 2, 3, or 4)?", a: "(4) Expect to be happy and prosperous. Steps 1–3 are only the path toward fulfilling this basic aspiration."},
+      {q: "Do I take any steps for being unhappy or deprived?", a: "Not intentionally, but habits like procrastination, overthinking, and an inconsistent routine unintentionally create stress."},
+      {q: "Is it essential to choose steps that lead to my basic aspiration?", a: "Yes. Good intentions alone are not enough; daily habits, academics, and relationships must actively align with happiness and prosperity."},
+      {q: "Am I choosing steps with clarity?", a: "Partially, and still improving. Reviewing weekly priorities and reflecting with my mentor helps verify that my choices support genuine well-being."}
+    ];
+    me.weaknesses = [
+      {id: "w1", name: "Procrastination", improve: "Break tasks into smaller steps and begin with a 10-minute focus session.", rating: 4, weight: 40},
+      {id: "w2", name: "Overthinking", improve: "Separate facts from assumptions and pick one practical next step.", rating: 3, weight: 30},
+      {id: "w3", name: "Inconsistent Routine", improve: "Follow a realistic daily schedule and review it each evening.", rating: 4, weight: 30}
+    ];
+    me.concernItems = [
+      {id: "c1", name: "Concerns (चिंता)", rating: 3, weight: 30, items: ["Managing academic responsibilities", "Maintaining balance between work and personal life"]},
+      {id: "c2", name: "Fears (भय)", rating: 2, weight: 20, items: ["Not making the most of opportunities", "Uncertainty about future decisions"]},
+      {id: "c3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["Choosing between competing priorities", "Understanding which goals matter most to me"]},
+      {id: "c4", name: "Questions (जिज्ञासा)", rating: 4, weight: 25, items: ["What does a fulfilling life mean to me?", "How can I turn good intentions into consistent action?"]}
+    ];
+    me.efforts = [
+      "Set clear, realistic weekly priorities.",
+      "Ask for guidance when I feel uncertain.",
+      "Reflect on concerns instead of avoiding them.",
+      "Build habits through small, repeatable actions.",
+      "Review whether my choices support happiness and well-being."
+    ];
+    me.resolve = [
+      "Concerns: plan weekly study and personal time blocks in advance",
+      "Confusions: write down priorities and discuss options with my mentor",
+      "Questions: reflect regularly and learn from professors, seniors and books"
+    ];
+
+    // Slot 01: Varshit Gaddam
+    var f1 = makePersonBase("friend_slot_1", 1, true);
+    f1.name = "Varshit Gaddam";
+    f1.roll = "26016060";
+    f1.branch = "B.A. in Artificial Intelligence and Law (UG)";
+    f1.year = "Semester II · Batch 2026";
+    f1.college = "O.P. Jindal Global University (JGLS)";
+    f1.email = "26jgls-vgaddam@jgu.edu.in";
+    f1.am = ["Semester II student of B.A. in AI and Law","Interested in both technology and the law","A calm, thoughtful listener","Still learning to speak up more in class"];
+    f1.want = ["A lawyer or policy specialist who understands technology","Confident in public speaking and debate","A reliable friend and teammate"];
+    f1.aspirations = ["Build a career where technology and law meet","Understand how AI should be regulated","Grow in academic and speaking confidence"];
+    f1.family = ["Study seriously and complete the degree well","Build a stable and respected career"];
+    f1.friendsExp = ["Be a dependable friend","Stay in touch and make time for the group"];
+    f1.nation = ["Help shape fair rules for new technology","Use legal and technical knowledge responsibly"];
+    f1.achievements = ["Secured admission to JGLS for B.A. in AI and Law","Completed the first semester of the programme","Started exploring how technology and law connect"];
+    f1.step1Choice = "Studying";
+    f1.step1Note = "Attending classes, keeping up with legal readings, and building phone-free study blocks.";
+    f1.step2Choice = "Lawyer";
+    f1.step2Note = "Becoming a confident lawyer or policy specialist who understands AI and technology.";
+    f1.step3Choice = "Make your family/nation proud";
+    f1.step3Note = "Working on fair technology governance, meaningful cases, and stable career growth.";
+    f1.happinessScore = 78;
+    f1.clarityScore = 72;
+    f1.step4Note = "Living with continuous happiness, inner confidence, and prosperity.";
+    f1.reflections = [
+      {q: "Do I take any steps for being unhappy or deprived?", a: "Putting off studying and spending too long on my phone creates stress close to deadlines."},
+      {q: "Am I choosing steps with clarity?", a: "Still developing clarity — checking whether my study routine supports genuine well-being, not just grades."}
+    ];
+    f1.weaknesses = [
+      {id: "vw1", name: "Procrastination", improve: "Plan the week and start with the hardest task first.", rating: 3, weight: 35},
+      {id: "vw2", name: "Screen Time", improve: "Keep fixed phone-free study blocks.", rating: 4, weight: 35},
+      {id: "vw3", name: "Speaking Up", improve: "Take part in one class discussion every week.", rating: 3, weight: 30}
+    ];
+    f1.concernItems = [
+      {id: "vc1", name: "Concerns (चिंता)", rating: 3, weight: 30, items: ["Keeping up with both law readings and technical topics","Managing time across semester deadlines"]},
+      {id: "vc2", name: "Fears (भय)", rating: 2, weight: 20, items: ["Falling behind in a demanding programme"]},
+      {id: "vc3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["How much to focus on technology versus law"]},
+      {id: "vc4", name: "Questions (जिज्ञासा)", rating: 3, weight: 25, items: ["What does a meaningful career in AI and law look like?"]}
+    ];
+    f1.efforts = ["Follow a weekly study plan.","Ask professors and seniors for guidance.","Read and write a little every day."];
+    f1.resolve = ["Concerns: break readings into daily targets","Confusions: talk to seniors in technology law"];
+
+    // Slot 02: Vadde Sathyavardhan
+    var f2 = makePersonBase("friend_slot_2", 2, true);
+    f2.name = "Vadde Sathyavardhan";
+    f2.roll = "2024110006";
+    f2.branch = "BBA";
+    f2.year = "Semester 6";
+    f2.college = "GITAM (Deemed to be University), Hyderabad";
+    f2.email = "vvadde@student.gitam.edu";
+    f2.am = ["Semester 6 BBA student at GITAM Hyderabad","Interested in management, marketing and how organisations grow","Collaborative teammate who enjoys presentations"];
+    f2.want = ["A capable business leader who makes ethical decisions","Confident in networking, negotiation and public speaking","Financially disciplined and calm under workplace pressure"];
+    f2.aspirations = ["Build a strong career in business management and strategy","Develop leadership and financial decision-making skills","Graduate with clarity on career or MBA goals"];
+    f2.family = ["Complete the BBA degree well and enter a stable career","Become financially independent"];
+    f2.friendsExp = ["Stay supportive, approachable and dependable","Keep the group connected beyond college"];
+    f2.nation = ["Practice ethical business and responsible leadership","Contribute to community well-being"];
+    f2.achievements = ["Reached the final semester of BBA at GITAM Hyderabad","Developed teamwork and presentation experience","Built practical understanding of management fundamentals"];
+    f2.step1Choice = "Doing MBA";
+    f2.step1Note = "Balancing final-semester BBA coursework with interview practice and case studies.";
+    f2.step2Choice = "Businessman";
+    f2.step2Note = "Becoming an ethical, capable business manager and confident communicator.";
+    f2.step3Choice = "Earn your living well";
+    f2.step3Note = "Securing a strong career launch or higher-studies path with financial independence.";
+    f2.happinessScore = 74;
+    f2.clarityScore = 68;
+    f2.step4Note = "Experiencing lasting happiness, peace of mind, and true prosperity.";
+    f2.reflections = [
+      {q: "Do I take any steps for being unhappy or deprived?", a: "Letting distractions or last-minute pressure push aside structured career prep causes avoidable stress."},
+      {q: "Am I choosing steps with clarity?", a: "Ensuring career choices are guided by genuine personal fit and values rather than peer pressure."}
+    ];
+    f2.weaknesses = [
+      {id: "sw1", name: "Last-Minute Prep", improve: "Set personal deadlines two days ahead of submissions.", rating: 4, weight: 35},
+      {id: "sw2", name: "Interview Self-Doubt", improve: "Practice mock interviews and review business cases weekly.", rating: 3, weight: 30},
+      {id: "sw3", name: "Distractions", improve: "Use dedicated focus blocks for resume and skill building.", rating: 4, weight: 35}
+    ];
+    f2.concernItems = [
+      {id: "sc1", name: "Concerns (चिंता)", rating: 4, weight: 35, items: ["Securing the right placement or next step after graduation","Balancing final-semester academics with career prep"]},
+      {id: "sc2", name: "Fears (भय)", rating: 3, weight: 20, items: ["Making a rushed career choice without clarity"]},
+      {id: "sc3", name: "Confusions (भ्रम)", rating: 3, weight: 25, items: ["Entering the workforce immediately vs. pursuing an MBA"]},
+      {id: "sc4", name: "Questions (जिज्ञासा)", rating: 3, weight: 20, items: ["What work environment will help me learn and grow fastest?"]}
+    ];
+    f2.efforts = ["Follow a structured weekly plan for academics and career prep.","Seek advice from faculty, alumni and working professionals.","Stay consistent with health, sleep and reflection."];
+    f2.resolve = ["Concerns: break placement prep into daily milestones","Confusions: compare paths with MBA and industry alumni"];
+
+    // Slots 03, 04, 05: Ready-to-fill slots
+    var f3 = makePersonBase("friend_slot_3", 3, false);
+    var f4 = makePersonBase("friend_slot_4", 4, false);
+    var f5 = makePersonBase("friend_slot_5", 5, false);
+
+    return { me: me, friends: [f1, f2, f3, f4, f5] };
+  }
+
+  var storageOk = true;
+  function loadState(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        var p = JSON.parse(raw);
+        if (p && p.me && Array.isArray(p.friends) && p.friends.length === 5) return p;
+      }
+    } catch(e){ storageOk = false; }
+    return makeSeed();
+  }
+  var state = loadState();
+  var saveTimer = null;
+  function scheduleSave(immediate){
+    if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    if (immediate){
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageOk = true; }
+      catch(e){ storageOk = false; }
+      return;
+    }
+    saveTimer = setTimeout(function(){
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageOk = true; }
+      catch(e){ storageOk = false; }
+    }, 220);
+  }
+
+  // Navigation, Progressive Disclosure & Single-Chibi Active Tracker
+  var currentTab = "profile"; // profile | fulfilling | growth | friends
+  var activeFriendId = null;
+  var friendSubTab = "profile"; // profile | fulfilling | growth
+  var revealMap = {};
+  var activeSliderCat = "happinessScore"; // happinessScore | clarityScore
+  var activeScoreCat = "effort"; // effort | concern
+
+  function getRevealKey(){
+    return activeFriendId ? ("f:" + activeFriendId + ":" + friendSubTab) : ("m:" + currentTab);
+  }
+  function getRevealedCount(){ return revealMap[getRevealKey()] || 1; }
+  function setRevealedCount(n){ revealMap[getRevealKey()] = n; }
+
+  function getPerson(pid){
+    if (pid === "me") return state.me;
+    for (var i = 0; i < state.friends.length; i++){
+      if (state.friends[i].id === pid) return state.friends[i];
+    }
+    return state.me;
+  }
+
+  function computeWeighted(items){
+    if (!items || !items.length) return {avg: 0, shares: [], contribs: [], totalWeight: 0};
+    var totalW = 0;
+    for (var i = 0; i < items.length; i++) totalW += Math.max(0, Number(items[i].weight) || 0);
+    var shares = [], contribs = [], avg = 0;
+    for (var j = 0; j < items.length; j++){
+      var w = Math.max(0, Number(items[j].weight) || 0);
+      var sh = totalW > 0 ? (w / totalW) : (1 / items.length);
+      var r = clamp(Number(items[j].rating) || 0, 1, 5);
+      var c = r * sh;
+      shares.push(sh);
+      contribs.push(c);
+      avg += c;
+    }
+    return {avg: avg, shares: shares, contribs: contribs, totalWeight: totalW};
+  }
+
+  function getSpectrumInfo(val){
+    var v = clamp(Number(val) || 0, 0, 100);
+    if (v >= 80) return {label: "Happy & Prosperous", zone: "high", route: "achievements", pillClass: "", desc: "Strongly aligned with continuous happiness and prosperity — synced to Achievements."};
+    if (v >= 56) return {label: "Growing Toward Fulfillment", zone: "high", route: "achievements", pillClass: "", desc: "Moving steadily in the right direction — synced to Achievements."};
+    if (v >= 45) return {label: "In Transition / Mixed", zone: "mixed", route: "both", pillClass: "gold", desc: "Alternating between satisfaction and restlessness — synced to both Achievements & Concerns."};
+    if (v >= 25) return {label: "Restless / Struggling", zone: "low", route: "concerns", pillClass: "coral", desc: "Choices feel misaligned with well-being — synced to Concerns for gentle reflection."};
+    return {label: "Unhappy / Deprived", zone: "low", route: "concerns", pillClass: "coral", desc: "Experiencing dissatisfaction or deprivation — routed to Concerns as a priority check-in."};
+  }
+
+  function getHarmonyMood(h, c){
+    var s = Math.round(0.55 * c + 0.45 * h);
+    if (s >= 78) return {mood: "radiant", sound: "Meow~"};
+    if (s >= 56) return {mood: "happy", sound: "Meow"};
+    if (s >= 40) return {mood: "confused", sound: "mew?"};
+    if (s >= 24) return {mood: "worried", sound: "eep!"};
+    return {mood: "sad", sound: "mrr..."};
+  }
+  function getEffortMood(avg){
+    if (avg >= 4.0) return {mood: "radiant", sound: "go!"};
+    if (avg >= 3.0) return {mood: "happy", sound: "Meow"};
+    if (avg >= 2.2) return {mood: "confused", sound: "mew?"};
+    return {mood: "sleepy", sound: "zZz"};
+  }
+  function getConcernMood(avg){
+    if (avg >= 4.0) return {mood: "worried", sound: "eep!"};
+    if (avg >= 3.0) return {mood: "confused", sound: "mew?"};
+    return {mood: "happy", sound: "purr~"};
+  }
+
+  // Minimalist Ink-Doodle Black Chibi Cat SVG Generator
+  // pose: "cling" | "dangle" | "peek"
+  function renderDoodleCatSVG(pose, mood, soundText){
+    var label = esc(soundText || "Meow");
+    var eyes = "";
+    if (mood === "radiant"){
+      eyes = '<ellipse cx="45" cy="52" rx="7.2" ry="6.2" fill="#ffffff"/>' +
+             '<ellipse cx="64" cy="53" rx="6.8" ry="5.8" fill="#ffffff"/>' +
+             '<path d="M41.5 52.5 Q45 48.5 48.5 52.5" fill="none" stroke="#141618" stroke-width="2.3" stroke-linecap="round"/>' +
+             '<path d="M60.5 53.5 Q64 49.5 67.5 53.5" fill="none" stroke="#141618" stroke-width="2.3" stroke-linecap="round"/>';
+    } else if (mood === "sleepy"){
+      eyes = '<path d="M39 53 Q45 56 50 53" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>' +
+             '<path d="M59 53 Q64 56 69 53" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>';
+    } else if (mood === "confused"){
+      eyes = '<ellipse cx="45" cy="52" rx="7.5" ry="6.5" fill="#ffffff"/>' +
+             '<ellipse cx="64" cy="53" rx="5.8" ry="5.2" fill="#ffffff"/>' +
+             '<circle cx="46.5" cy="51.5" r="2.7" fill="#141618"/>' +
+             '<circle cx="63" cy="54" r="2.4" fill="#141618"/>';
+    } else if (mood === "worried" || mood === "sad"){
+      eyes = '<ellipse cx="45" cy="53" rx="7.2" ry="6.4" fill="#ffffff"/>' +
+             '<ellipse cx="64" cy="53" rx="7.0" ry="6.2" fill="#ffffff"/>' +
+             '<circle cx="45" cy="54.2" r="2.9" fill="#141618"/>' +
+             '<circle cx="64" cy="54.2" r="2.9" fill="#141618"/>' +
+             '<circle cx="43.5" cy="52.4" r="1.1" fill="#ffffff"/>' +
+             '<circle cx="62.5" cy="52.4" r="1.1" fill="#ffffff"/>';
+    } else {
+      eyes = '<ellipse cx="45" cy="52" rx="7.4" ry="6.4" fill="#ffffff"/>' +
+             '<ellipse cx="64" cy="53" rx="7.0" ry="6.0" fill="#ffffff"/>' +
+             '<circle cx="45.6" cy="52.2" r="2.9" fill="#141618"/>' +
+             '<circle cx="63.6" cy="53.2" r="2.8" fill="#141618"/>';
+    }
+
+    var headGroup =
+      '<g>' +
+        // Organic ink-black cat head + pointed ears
+        '<path d="M31 46 L29 25 Q30 22 33 24 L46 33 Q55 31 64 33 L76 24 Q79 22 80 26 L78 46 C 84 58, 76 73, 55 73 C 34 73, 25 58, 31 46 Z" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.3" stroke-linejoin="round"/>' +
+        // Whiskers
+        '<path d="M27 52 L14 50 M27 57 L14 60 M81 52 L94 50 M81 57 L94 60" stroke="var(--cat-ink)" stroke-width="2.2" stroke-linecap="round"/>' +
+        // Wide asymmetric white oval eyes
+        eyes +
+        // Tiny pink vertical oval nose
+        '<ellipse cx="54.5" cy="58.5" rx="1.7" ry="2.5" fill="#f29ca8"/>' +
+        // Curved handwritten sound text
+        '<text x="16" y="24" transform="rotate(-18 22 24)" font-family="Comic Sans MS, Segoe Print, cursive, sans-serif" font-size="11.5" font-weight="700" fill="currentColor">' + label + '</text>' +
+      '</g>';
+
+    if (pose === "peek"){
+      return '<svg viewBox="0 0 110 82" aria-hidden="true">' +
+        headGroup +
+        '<ellipse cx="36" cy="72" rx="7.5" ry="5.5" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+        '<ellipse cx="73" cy="72" rx="7.5" ry="5.5" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+      '</svg>';
+    }
+
+    if (pose === "dangle"){
+      return '<svg viewBox="0 0 110 108" aria-hidden="true">' +
+        // Gripping paws at the very top holding the track/bar
+        '<ellipse cx="38" cy="11" rx="7.5" ry="6" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+        '<ellipse cx="72" cy="11" rx="7.5" ry="6" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+        // Arms stretching up to hold on
+        '<path d="M40 15 Q42 32 45 42 M70 15 Q68 32 65 42" stroke="var(--cat-ink)" stroke-width="7.5" stroke-linecap="round"/>' +
+        // Swishing tail
+        '<path class="cat-tail" d="M68 82 Q92 84 89 98 Q86 106 76 103" fill="none" stroke="var(--cat-ink)" stroke-width="5.2" stroke-linecap="round"/>' +
+        // Chubby dangling body & stubby legs
+        '<path d="M39 66 C 36 86, 40 94, 46 94 C 50 94, 51 89, 55 89 C 59 89, 60 94, 64 94 C 70 94, 74 86, 71 66 Z" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+        '<g transform="translate(0, 6)">' + headGroup + '</g>' +
+      '</svg>';
+    }
+
+    // Default pose: "cling" (Profile card top-right corner)
+    return '<svg viewBox="0 0 112 110" aria-hidden="true">' +
+      '<path class="cat-tail" d="M69 78 Q94 82 91 96 Q88 104 78 101" fill="none" stroke="var(--cat-ink)" stroke-width="5.4" stroke-linecap="round"/>' +
+      '<path d="M38 64 C 35 84, 39 93, 46 93 C 50 93, 51 88, 55 88 C 59 88, 60 93, 64 93 C 71 93, 75 84, 72 64 Z" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+      headGroup +
+      '<ellipse cx="32" cy="64" rx="7" ry="5.5" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+      '<ellipse cx="78" cy="64" rx="7" ry="5.5" fill="var(--cat-ink)" stroke="var(--cat-stroke)" stroke-width="1.2"/>' +
+    '</svg>';
+  }
+
+  // Smooth Pendulum Physics for the Active Dangling Cat
+  var pendAngle = 0;
+  var pendVel = 0;
+  var pendAnimId = null;
+  var lastSliderPos = {};
+
+  function kickPendulum(targetElId, deltaVal){
+    pendVel += clamp(-deltaVal * 1.45, -24, 24);
+    if (!pendAnimId){
+      var step = function(){
+        var spring = -0.14 * pendAngle;
+        pendVel = (pendVel + spring) * 0.84;
+        pendAngle = clamp(pendAngle + pendVel, -34, 34);
+        var el = qs("#" + targetElId);
+        if (el) el.style.transform = "rotate(" + pendAngle.toFixed(2) + "deg)";
+        if (Math.abs(pendAngle) > 0.15 || Math.abs(pendVel) > 0.15){
+          pendAnimId = window.requestAnimationFrame(step);
+        } else {
+          pendAngle = 0; pendVel = 0; pendAnimId = null;
+          if (el) el.style.transform = "rotate(0deg)";
+        }
+      };
+      pendAnimId = window.requestAnimationFrame(step);
+    }
+  }
+
+  // Dynamic Jumbled Clarity Visualizer
+  function buildClarityVisualizerHTML(p, pid){
+    return '<div class="clarity-canvas-wrap">' +
+      '<svg id="claritySvg_' + esc(pid) + '" viewBox="0 0 740 240" role="img" aria-label="Dynamic Clarity of Basic Aspiration path visualizer">' +
+        '<defs>' +
+          '<marker id="arrowMeadow_' + esc(pid) + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+            '<path d="M 0 1 L 10 5 L 0 9 z" fill="#467353"/>' +
+          '</marker>' +
+        '</defs>' +
+        '<g class="mess-layer">' +
+          '<path d="M120 115 C 190 25, 290 225, 340 90 C 380 15, 210 185, 290 205 C 390 230, 495 35, 530 135 C 555 215, 420 15, 480 110" fill="none" stroke="#d96b4e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5"/>' +
+          '<path d="M95 140 C 175 210, 260 20, 395 150 C 460 215, 540 30, 610 155 C 510 190, 320 45, 210 165" fill="none" stroke="#877fac" stroke-width="2" stroke-linecap="round" opacity="0.82"/>' +
+          '<path d="M150 75 Q 250 185 330 60 T 520 175 T 640 80" fill="none" stroke="#c59b2d" stroke-width="1.8" stroke-dasharray="3 6"/>' +
+          '<text x="235" y="42" font-size="18" font-weight="800" fill="#d96b4e">?</text>' +
+          '<text x="415" y="216" font-size="17" font-weight="800" fill="#877fac">?!</text>' +
+          '<text x="530" y="45" font-size="16" font-weight="800" fill="#c59b2d">~</text>' +
+          '<text x="325" y="198" font-size="15" font-weight="800" fill="#d96b4e">?</text>' +
+        '</g>' +
+        '<g class="clean-arrows">' +
+          '<line x1="168" y1="118" x2="200" y2="118" stroke="#467353" stroke-width="2.6" marker-end="url(#arrowMeadow_' + esc(pid) + ')"/>' +
+          '<line x1="348" y1="118" x2="380" y2="118" stroke="#467353" stroke-width="2.6" marker-end="url(#arrowMeadow_' + esc(pid) + ')"/>' +
+          '<line x1="528" y1="118" x2="560" y2="118" stroke="#467353" stroke-width="2.6" marker-end="url(#arrowMeadow_' + esc(pid) + ')"/>' +
+        '</g>' +
+        '<g class="cbox-1"><rect x="24" y="76" width="140" height="84" rx="14" fill="#fcfbf7" stroke="#c4d4c6" stroke-width="2"/>' +
+          '<text x="94" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#5e7365">STEP (1) EFFORT</text>' +
+          '<text x="94" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3326">' + esc((p.step1Choice || "Studying").slice(0,18)) + '</text></g>' +
+        '<g class="cbox-2"><rect x="206" y="76" width="140" height="84" rx="14" fill="#fcfbf7" stroke="#c4d4c6" stroke-width="2"/>' +
+          '<text x="276" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#5e7365">STEP (2) BECOME</text>' +
+          '<text x="276" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3326">' + esc((p.step2Choice || "Engineer").slice(0,18)) + '</text></g>' +
+        '<g class="cbox-3"><rect x="388" y="76" width="140" height="84" rx="14" fill="#fcfbf7" stroke="#c4d4c6" stroke-width="2"/>' +
+          '<text x="458" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#5e7365">STEP (3) GET / DO</text>' +
+          '<text x="458" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3326">' + esc((p.step3Choice || "Gain Expertise").slice(0,18)) + '</text></g>' +
+        '<g class="cbox-4"><rect class="cbox-4-rect" x="568" y="70" width="150" height="96" rx="16" fill="#e3efe6" stroke="#467353" stroke-width="2.4"/>' +
+          '<text x="643" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#2c5238">STAGE (4) GOAL</text>' +
+          '<text class="cbox-4-txt" x="643" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3326">Happy &amp; Prosperous</text>' +
+          '<text class="cbox-4-sub" x="643" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#467353">Clear Destination</text></g>' +
+      '</svg>' +
+    '</div>' +
+    '<div class="consequence-list" id="conseq_' + esc(pid) + '">' +
+      '<div class="consequence-item"><strong>1. Direction Shifts</strong>Effort keeps changing as assumptions change.</div>' +
+      '<div class="consequence-item"><strong>2. No Arrival</strong>You may not know if you have arrived or not.</div>' +
+      '<div class="consequence-item"><strong>3. Mixed State</strong>Alternating satisfaction &amp; dissatisfaction.</div>' +
+    '</div>';
+  }
+
+  function updateFulfillingInPlace(pid, movedField){
+    var p = getPerson(pid);
+    var h = clamp(Number(p.happinessScore) || 0, 0, 100);
+    var c = clamp(Number(p.clarityScore) || 0, 0, 100);
+    var mess = clamp(1 - (0.65 * c + 0.35 * h) / 100, 0, 1);
+
+    var svg = qs("#claritySvg_" + pid);
+    if (svg){
+      var ml = svg.querySelector(".mess-layer");
+      var ar = svg.querySelector(".clean-arrows");
+      if (ml) ml.setAttribute("opacity", (mess * 0.96).toFixed(2));
+      if (ar) ar.setAttribute("opacity", Math.max(0.06, 1 - mess * 1.25).toFixed(2));
+
+      var b1 = svg.querySelector(".cbox-1"), b2 = svg.querySelector(".cbox-2"),
+          b3 = svg.querySelector(".cbox-3"), b4 = svg.querySelector(".cbox-4");
+      if (b1) b1.setAttribute("transform", "translate(" + (mess * 14).toFixed(1) + "," + (-mess * 36).toFixed(1) + ") rotate(" + (-mess * 14).toFixed(1) + " 94 118)");
+      if (b2) b2.setAttribute("transform", "translate(" + (-mess * 12).toFixed(1) + "," + (mess * 34).toFixed(1) + ") rotate(" + (mess * 16).toFixed(1) + " 276 118)");
+      if (b3) b3.setAttribute("transform", "translate(" + (mess * 16).toFixed(1) + "," + (-mess * 30).toFixed(1) + ") rotate(" + (-mess * 18).toFixed(1) + " 458 118)");
+      if (b4) b4.setAttribute("transform", "translate(" + (-mess * 8).toFixed(1) + "," + (mess * 22).toFixed(1) + ") rotate(" + (mess * 12).toFixed(1) + " 643 118)");
+
+      var r4 = svg.querySelector(".cbox-4-rect"), t4 = svg.querySelector(".cbox-4-txt"), s4 = svg.querySelector(".cbox-4-sub");
+      var goalText = "Happy & Prosperous", subText = "Clear Destination", fillCol = "#e3efe6", strokeCol = "#467353";
+      if (mess > 0.65){ goalText = "Aim for the sky???"; subText = "Vague / Missing Goal"; fillCol = "#fcece7"; strokeCol = "#d96b4e"; }
+      else if (mess > 0.38){ goalText = "Make money & fun?"; subText = "Shifting Assumptions"; fillCol = "#fbf3dc"; strokeCol = "#c59b2d"; }
+      if (r4){ r4.setAttribute("fill", fillCol); r4.setAttribute("stroke", strokeCol); r4.setAttribute("stroke-dasharray", mess > 0.4 ? "6 4" : "none"); }
+      if (t4) t4.textContent = goalText;
+      if (s4){ s4.textContent = subText; s4.setAttribute("fill", strokeCol); }
+    }
+
+    var conseq = qs("#conseq_" + pid);
+    if (conseq){
+      var items = conseq.querySelectorAll(".consequence-item");
+      for (var i = 0; i < items.length; i++){
+        items[i].classList.remove("active-warn", "active-good");
+        if (mess > 0.48) items[i].classList.add("active-warn");
+        else if (mess < 0.28) items[i].classList.add("active-good");
+      }
+    }
+
+    var sp = getSpectrumInfo(h);
+    var panel = qs("#specPanel_" + pid);
+    if (panel){
+      panel.classList.remove("zone-mixed", "zone-low");
+      if (sp.zone === "mixed") panel.classList.add("zone-mixed");
+      else if (sp.zone === "low") panel.classList.add("zone-low");
+    }
+    var scoreEl = qs("#specScore_" + pid);
+    if (scoreEl) scoreEl.textContent = h + " / 100 · " + sp.label;
+    var descEl = qs("#specDesc_" + pid);
+    if (descEl) descEl.textContent = sp.desc;
+    var clarityValEl = qs("#clarityVal_" + pid);
+    if (clarityValEl) clarityValEl.textContent = c + "% Clarity";
+
+    // Strictly ONE chibi cat dangling under the active slider
+    if (movedField) activeSliderCat = movedField;
+    var hm = getHarmonyMood(h, c);
+    var hPos = qs("#catPos_happinessScore_" + pid);
+    var cPos = qs("#catPos_clarityScore_" + pid);
+    var hPend = qs("#catPend_happinessScore_" + pid);
+    var cPend = qs("#catPend_clarityScore_" + pid);
+
+    if (hPos && cPos){
+      var showH = activeSliderCat === "happinessScore";
+      hPos.classList.toggle("hidden-cat", !showH);
+      cPos.classList.toggle("hidden-cat", showH);
+      hPos.style.left = clamp(h, 10, 90) + "%";
+      cPos.style.left = clamp(c, 10, 90) + "%";
+      if (hPend && showH) hPend.innerHTML = renderDoodleCatSVG("dangle", hm.mood, hm.sound);
+      if (cPend && !showH) cPend.innerHTML = renderDoodleCatSVG("dangle", hm.mood, hm.sound);
+    }
+  }
+
+  function updateScoreboardInPlace(pid, kind, moved){
+    var p = getPerson(pid);
+    var list = kind === "effort" ? p.weaknesses : p.concernItems;
+    var w = computeWeighted(list);
+    var pct = clamp((w.avg / 5) * 100, 0, 100);
+
+    var numEl = qs("#sbNum_" + kind + "_" + pid);
+    if (numEl) numEl.textContent = w.avg.toFixed(2) + " / 5.0";
+    var fillEl = qs("#sbFill_" + kind + "_" + pid);
+    if (fillEl) fillEl.style.width = pct.toFixed(1) + "%";
+
+    var pillEl = qs("#sbPill_" + kind + "_" + pid);
+    if (pillEl){
+      if (kind === "effort"){
+        pillEl.className = "pill" + (w.avg >= 3.8 ? "" : (w.avg >= 2.6 ? " gold" : " coral"));
+        pillEl.textContent = w.avg >= 3.8 ? "Strong Effort" : (w.avg >= 2.6 ? "Steady Effort" : "Needs Attention");
+      } else {
+        pillEl.className = "pill" + (w.avg >= 3.6 ? " coral" : (w.avg >= 2.5 ? " gold" : ""));
+        pillEl.textContent = w.avg >= 3.6 ? "High Priority Load" : (w.avg >= 2.5 ? "Moderate Load" : "Manageable");
+      }
+    }
+
+    if (moved) activeScoreCat = kind;
+    var ePos = qs("#catPos_sb_effort_" + pid);
+    var cPos = qs("#catPos_sb_concern_" + pid);
+    var ePend = qs("#catPend_sb_effort_" + pid);
+    var cPend = qs("#catPend_sb_concern_" + pid);
+    if (ePos){
+      var showE = activeScoreCat === "effort" || !cPos;
+      ePos.classList.toggle("hidden-cat", !showE);
+      if (kind === "effort"){
+        ePos.style.left = clamp(pct, 10, 90) + "%";
+        var em = getEffortMood(w.avg);
+        if (ePend) ePend.innerHTML = renderDoodleCatSVG("dangle", em.mood, em.sound);
+      }
+    }
+    if (cPos){
+      var showC = activeScoreCat === "concern";
+      cPos.classList.toggle("hidden-cat", !showC);
+      if (kind === "concern"){
+        cPos.style.left = clamp(pct, 10, 90) + "%";
+        var cm = getConcernMood(w.avg);
+        if (cPend) cPend.innerHTML = renderDoodleCatSVG("dangle", cm.mood, cm.sound);
+      }
+    }
+
+    for (var i = 0; i < list.length; i++){
+      var shPct = Math.round(w.shares[i] * 100);
+      var seg = qs("#propSeg_" + kind + "_" + pid + "_" + i);
+      if (seg) seg.style.width = (w.shares[i] * 100).toFixed(2) + "%";
+      var leg = qs("#propLeg_" + kind + "_" + pid + "_" + i);
+      if (leg) leg.textContent = list[i].name + " · " + shPct + "%";
+      var rBadge = qs("#aspRate_" + kind + "_" + pid + "_" + i);
+      if (rBadge) rBadge.textContent = list[i].rating + " / 5";
+      var wBadge = qs("#aspWt_" + kind + "_" + pid + "_" + i);
+      if (wBadge) wBadge.textContent = shPct + "% wt";
+      var ptBadge = qs("#aspPts_" + kind + "_" + pid + "_" + i);
+      if (ptBadge) ptBadge.textContent = "+" + w.contribs[i].toFixed(2) + " pts";
+      var miniFill = qs("#aspFill_" + kind + "_" + pid + "_" + i);
+      if (miniFill) miniFill.style.width = ((list[i].rating / 5) * 100) + "%";
+    }
+  }
+
+  function buildEditableListHTML(items, pid, listKey, placeholder){
+    var lis = (items || []).map(function(txt, idx){
+      return '<li><span>' + esc(txt) + '</span>' +
+        '<button type="button" class="icon-del" data-del-list="' + esc(listKey) + '" data-pid="' + esc(pid) + '" data-idx="' + idx + '" aria-label="Remove item">&times;</button></li>';
+    }).join("");
+    if (!lis) lis = '<li class="hint">No items yet — add one below.</li>';
+    return '<ul class="clean-list">' + lis + '</ul>' +
+      '<div class="add-row">' +
+        '<input type="text" placeholder="' + esc(placeholder || "Add custom item...") + '" data-add-input="' + esc(listKey) + '" data-pid="' + esc(pid) + '">' +
+        '<button type="button" class="tint xs" data-add-list="' + esc(listKey) + '" data-pid="' + esc(pid) + '">+ Add</button>' +
+      '</div>';
+  }
+
+  // TAB 1: Profile & Identity
+  function getProfileCards(p, pid){
+    var isMe = pid === "me";
+    var hm = getHarmonyMood(p.happinessScore, p.clarityScore);
+    var sp = getSpectrumInfo(p.happinessScore);
+
+    var customDetailsHtml = (p.customDetails || []).map(function(d, idx){
+      return '<div class="detail-item"><span class="detail-label">' + esc(d.label) +
+        '<button type="button" class="icon-del" data-del-detail="' + idx + '" data-pid="' + esc(pid) + '" aria-label="Remove field">&times;</button></span>' +
+        '<span class="detail-val">' + esc(d.value) + '</span></div>';
+    }).join("");
+
+    var c1 = '<section class="card" style="margin-top:14px">' +
+      '<div class="cat-cling">' + renderDoodleCatSVG("cling", hm.mood, hm.sound) + '</div>' +
+      '<div class="card-head" style="padding-right:84px">' +
+        '<h2 class="card-title"><span class="ico">&#9673;</span> ' + (isMe ? "Student Profile" : esc(p.name)) + '</h2>' +
+        '<button type="button" class="soft xs" data-edit-profile="' + esc(pid) + '">&#9998; Edit Details</button>' +
+      '</div>' +
+      '<div class="details-grid">' +
+        '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(p.name) + '</span></div>' +
+        '<div class="detail-item"><span class="detail-label">Roll Number</span><span class="detail-val">' + esc(p.roll || "—") + '</span></div>' +
+        '<div class="detail-item"><span class="detail-label">Branch / Programme</span><span class="detail-val">' + esc(p.branch || "—") + '</span></div>' +
+        '<div class="detail-item"><span class="detail-label">Batch / Year</span><span class="detail-val">' + esc(p.year || "—") + '</span></div>' +
+        '<div class="detail-item full"><span class="detail-label">Institution</span><span class="detail-val">' + esc(p.college || "—") + '</span></div>' +
+        '<div class="detail-item full"><span class="detail-label">Email</span><span class="detail-val">' + (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : "—") + '</span></div>' +
+        customDetailsHtml +
+      '</div>' +
+      '<div class="add-row" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">' +
+        '<input type="text" placeholder="Custom label (e.g., Minor, Hobby)" id="custLbl_' + esc(pid) + '">' +
+        '<input type="text" placeholder="Value..." id="custVal_' + esc(pid) + '">' +
+        '<button type="button" class="tint xs" data-add-detail="' + esc(pid) + '">+ Add Field</button>' +
+      '</div>' +
+    '</section>';
+
+    var cards = [{label: "Profile", html: c1}];
+
+    if (isMe && p.mentor){
+      var m = p.mentor;
+      var cMentor = '<section class="card">' +
+        '<div class="card-head">' +
+          '<h2 class="card-title"><span class="ico lavender">&#10022;</span> Mentor Details</h2>' +
+          '<button type="button" class="soft xs" data-edit-mentor="1">&#9998; Edit Mentor</button>' +
+        '</div>' +
+        '<div class="details-grid">' +
+          '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(m.name) + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Emp ID</span><span class="detail-val">' + esc(m.empId) + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Designation</span><span class="detail-val">' + esc(m.designation) + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Department</span><span class="detail-val">' + esc(m.department) + '</span></div>' +
+          '<div class="detail-item full"><span class="detail-label">Email</span><span class="detail-val"><a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a></span></div>' +
+        '</div>' +
+      '</section>';
+      cards.push({label: "Mentor Details", html: cMentor});
+    }
+
+    var cId = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico sky">&#9678;</span> What I Am &amp; What I Want to Be</h2></div>' +
+      '<div class="two-col">' +
+        '<div class="sub-box"><h3>What I Am (Present)</h3>' + buildEditableListHTML(p.am, pid, "am", "Add a present trait...") + '</div>' +
+        '<div class="sub-box"><h3>What I Want to Be (Vision)</h3>' + buildEditableListHTML(p.want, pid, "want", "Add a future goal...") + '</div>' +
+      '</div>' +
+    '</section>';
+    cards.push({label: "What I Am & Want to Be", html: cId});
+
+    var cAsp = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico">&#10023;</span> Aspirations, Expectations &amp; Hopes</h2></div>' +
+      '<div class="two-col">' +
+        '<div class="sub-box"><h3>My Aspirations (चाहना)</h3>' + buildEditableListHTML(p.aspirations, pid, "aspirations", "Add aspiration...") + '</div>' +
+        '<div class="sub-box"><h3>Family Expectations (अपेक्षा)</h3>' + buildEditableListHTML(p.family, pid, "family", "Add expectation...") + '</div>' +
+        '<div class="sub-box"><h3>Friends&#39; Expectations (अपेक्षा)</h3>' + buildEditableListHTML(p.friendsExp, pid, "friendsExp", "Add expectation...") + '</div>' +
+        '<div class="sub-box"><h3>Hopes of the Nation (आशा)</h3>' + buildEditableListHTML(p.nation, pid, "nation", "Add hope...") + '</div>' +
+      '</div>' +
+    '</section>';
+    cards.push({label: "Aspirations & Expectations", html: cAsp});
+
+    var achBanner = "";
+    if (sp.route === "achievements" || sp.route === "both"){
+      achBanner = '<div class="sync-banner' + (sp.route === "both" ? ' gold' : '') + '">' +
+        '<div><h4>&#9728; Synced from Stage (4) Spectrum: ' + p.happinessScore + '/100 &middot; ' + esc(sp.label) + '</h4>' +
+        '<p>' + esc(p.step4Note || sp.desc) + '</p></div>' +
+        '<button type="button" class="soft xs" data-goto-tab="fulfilling">Adjust Spectrum &rarr;</button>' +
+      '</div>';
+    }
+    var cAch = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico gold">&#9733;</span> Achievements</h2>' +
+      '<span class="pill' + (sp.route === "concerns" ? ' coral' : '') + '">' + (sp.route === "concerns" ? "Stage (4) routed to Concerns" : "Stage (4) synced here") + '</span></div>' +
+      achBanner +
+      buildEditableListHTML(p.achievements, pid, "achievements", "Add a personal achievement...") +
+    '</section>';
+    cards.push({label: "Achievements", html: cAch});
+
+    return cards;
+  }
+
+  // TAB 2: Fulfilling Life & Path
+  function buildStepSelectHTML(opts, currentVal, pid, field){
+    var found = opts.indexOf(currentVal) !== -1;
+    var html = '<select data-step-select="' + esc(field) + '" data-pid="' + esc(pid) + '">';
+    for (var i = 0; i < opts.length; i++){
+      html += '<option value="' + esc(opts[i]) + '"' + (opts[i] === currentVal ? ' selected' : '') + '>' + esc(opts[i]) + '</option>';
+    }
+    if (!found && currentVal){
+      html += '<option value="' + esc(currentVal) + '" selected>' + esc(currentVal) + ' (Custom)</option>';
+    }
+    html += '<option value="__custom__">+ Custom option...</option></select>';
+    return html;
+  }
+
+  function getFulfillingCards(p, pid){
+    var h = clamp(Number(p.happinessScore) || 0, 0, 100);
+    var c = clamp(Number(p.clarityScore) || 0, 0, 100);
+    var sp = getSpectrumInfo(h);
+    var hm = getHarmonyMood(h, c);
+    var showH = activeSliderCat === "happinessScore";
+
+    var c1 = '<section class="card">' +
+      '<div class="card-head">' +
+        '<h2 class="card-title"><span class="ico">&#9728;</span> Stage (4) Fulfillment Spectrum &amp; Clarity Visualizer</h2>' +
+        '<span class="pill ' + sp.pillClass + '" id="clarityVal_' + esc(pid) + '">' + c + '% Clarity</span>' +
+      '</div>' +
+      '<div class="spectrum-panel ' + (sp.zone === "mixed" ? "zone-mixed" : (sp.zone === "low" ? "zone-low" : "")) + '" id="specPanel_' + esc(pid) + '">' +
+        '<div class="spectrum-score" id="specScore_' + esc(pid) + '">' + h + ' / 100 &middot; ' + esc(sp.label) + '</div>' +
+        '<div class="spectrum-meta" id="specDesc_' + esc(pid) + '">' + esc(sp.desc) + '</div>' +
+
+        '<div class="slider-block">' +
+          '<div class="slider-labels"><span>0 &middot; Unhappy / Deprived</span><span>50 &middot; Mixed</span><span>100 &middot; Happy &amp; Prosperous</span></div>' +
+          '<input type="range" class="spectrum-range" min="0" max="100" value="' + h + '" data-spectrum="happinessScore" data-pid="' + esc(pid) + '">' +
+          '<div class="cat-dangle-anchor">' +
+            '<div class="cat-dangle-pos' + (showH ? '' : ' hidden-cat') + '" id="catPos_happinessScore_' + esc(pid) + '" style="left:' + clamp(h, 10, 90) + '%">' +
+              '<div class="cat-pendulum" id="catPend_happinessScore_' + esc(pid) + '">' + renderDoodleCatSVG("dangle", hm.mood, hm.sound) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="slider-block" style="margin-top:8px">' +
+          '<div class="slider-labels"><span>0% &middot; Tangled / Vague Goal</span><span>50% &middot; Shifting</span><span>100% &middot; Crystal Clarity</span></div>' +
+          '<input type="range" class="clarity-range" min="0" max="100" value="' + c + '" data-spectrum="clarityScore" data-pid="' + esc(pid) + '">' +
+          '<div class="cat-dangle-anchor">' +
+            '<div class="cat-dangle-pos' + (!showH ? '' : ' hidden-cat') + '" id="catPos_clarityScore_' + esc(pid) + '" style="left:' + clamp(c, 10, 90) + '%">' +
+              '<div class="cat-pendulum" id="catPend_clarityScore_' + esc(pid) + '">' + renderDoodleCatSVG("dangle", hm.mood, hm.sound) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      buildClarityVisualizerHTML(p, pid) +
+    '</section>';
+
+    var c2 = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico lavender">&#9788;</span> The 4-Step Path (Customizable)</h2></div>' +
+      '<div class="flow-grid">' +
+        '<div class="step-card"><span class="step-kicker">Step (1) &middot; Present Effort</span><h4>What I am doing now</h4>' +
+          buildStepSelectHTML(STEP1_OPTS, p.step1Choice, pid, "step1Choice") +
+          '<textarea data-step-note="step1Note" data-pid="' + esc(pid) + '" placeholder="Describe your present effort...">' + esc(p.step1Note) + '</textarea></div>' +
+        '<div class="step-card"><span class="step-kicker">Step (2) &middot; Expect to Become</span><h4>Role or identity</h4>' +
+          buildStepSelectHTML(STEP2_OPTS, p.step2Choice, pid, "step2Choice") +
+          '<textarea data-step-note="step2Note" data-pid="' + esc(pid) + '" placeholder="What do you expect to become?">' + esc(p.step2Note) + '</textarea></div>' +
+        '<div class="step-card"><span class="step-kicker">Step (3) &middot; Expect to Get / Do</span><h4>Outcome or contribution</h4>' +
+          buildStepSelectHTML(STEP3_OPTS, p.step3Choice, pid, "step3Choice") +
+          '<textarea data-step-note="step3Note" data-pid="' + esc(pid) + '" placeholder="What do you expect to get or do?">' + esc(p.step3Note) + '</textarea></div>' +
+        '<div class="step-card goal"><span class="step-kicker">Stage (4) &middot; Basic Aspiration</span><h4>Expect to BE (' + h + '/100)</h4>' +
+          '<div class="pill ' + sp.pillClass + '" style="align-self:flex-start">' + esc(sp.label) + '</div>' +
+          '<textarea data-step-note="step4Note" data-pid="' + esc(pid) + '" placeholder="Personal note on continuous happiness &amp; prosperity...">' + esc(p.step4Note) + '</textarea></div>' +
+      '</div>' +
+    '</section>';
+
+    var refItems = (p.reflections || []).map(function(r, idx){
+      return '<div class="sub-box" style="margin-bottom:14px">' +
+        '<h3><span>' + esc(r.q) + '</span><button type="button" class="icon-del" data-del-ref="' + idx + '" data-pid="' + esc(pid) + '" aria-label="Remove reflection">&times;</button></h3>' +
+        '<p style="margin:0;font-size:0.91rem">' + esc(r.a) + '</p>' +
+      '</div>';
+    }).join("");
+    var c3 = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico sky">&#10022;</span> Pause &amp; Think Reflections</h2></div>' +
+      refItems +
+      '<div class="sub-box">' +
+        '<h3>Add Custom Reflection</h3>' +
+        '<div class="field" style="margin-bottom:8px"><input type="text" id="refQ_' + esc(pid) + '" placeholder="Reflection question..."></div>' +
+        '<div class="field" style="margin-bottom:10px"><textarea id="refA_' + esc(pid) + '" placeholder="Your honest reflection..."></textarea></div>' +
+        '<button type="button" class="tint xs" data-add-ref="' + esc(pid) + '">+ Add Reflection</button>' +
+      '</div>' +
+    '</section>';
+
+    return [
+      {label: "Fulfillment Spectrum & Clarity", html: c1},
+      {label: "4-Step Path Dropdowns", html: c2},
+      {label: "Pause & Think Reflections", html: c3}
+    ];
+  }
+
+  // TAB 3: Growth & Weighted Scoreboards (No Pie Charts)
+  function buildScoreboardCardHTML(p, pid, kind){
+    var isEffort = kind === "effort";
+    var list = isEffort ? (p.weaknesses || []) : (p.concernItems || []);
+    var colors = isEffort ? EFFORT_COLORS : CONCERN_COLORS;
+    var w = computeWeighted(list);
+    var pct = clamp((w.avg / 5) * 100, 0, 100);
+    var moodObj = isEffort ? getEffortMood(w.avg) : getConcernMood(w.avg);
+    var sp = getSpectrumInfo(p.happinessScore);
+    var showCat = (isEffort && activeScoreCat === "effort") || (!isEffort && activeScoreCat === "concern");
+
+    var syncBanner = "";
+    if (!isEffort && (sp.route === "concerns" || sp.route === "both")){
+      syncBanner = '<div class="sync-banner ' + (sp.route === "both" ? "gold" : "coral") + '">' +
+        '<div><h4>&#9888; Synced from Stage (4) Spectrum: ' + p.happinessScore + '/100 &middot; ' + esc(sp.label) + '</h4>' +
+        '<p>' + esc(sp.desc) + '</p></div>' +
+        '<button type="button" class="soft xs" data-goto-tab="fulfilling">Open Spectrum &rarr;</button>' +
+      '</div>';
+    }
+
+    var pillText = isEffort
+      ? (w.avg >= 3.8 ? "Strong Effort" : (w.avg >= 2.6 ? "Steady Effort" : "Needs Attention"))
+      : (w.avg >= 3.6 ? "High Priority Load" : (w.avg >= 2.5 ? "Moderate Load" : "Manageable"));
+    var pillCls = isEffort
+      ? (w.avg >= 3.8 ? "" : (w.avg >= 2.6 ? " gold" : " coral"))
+      : (w.avg >= 3.6 ? " coral" : (w.avg >= 2.5 ? " gold" : ""));
+
+    var segs = list.map(function(item, idx){
+      var col = colors[idx % colors.length];
+      return '<div class="prop-seg" id="propSeg_' + kind + '_' + esc(pid) + '_' + idx + '" style="width:' + (w.shares[idx] * 100).toFixed(2) + '%;background:' + col + '"></div>';
+    }).join("");
+
+    var legends = list.map(function(item, idx){
+      var col = colors[idx % colors.length];
+      return '<span class="legend-chip"><span class="legend-dot" style="background:' + col + '"></span>' +
+        '<span id="propLeg_' + kind + '_' + esc(pid) + '_' + idx + '">' + esc(item.name) + ' &middot; ' + Math.round(w.shares[idx] * 100) + '%</span></span>';
+    }).join("");
+
+    var aspectCards = list.map(function(item, idx){
+      var col = colors[idx % colors.length];
+      var shPct = Math.round(w.shares[idx] * 100);
+      var subContent = isEffort
+        ? '<div class="hint" style="margin-bottom:6px">Improvement: ' + esc(item.improve || "—") + '</div>'
+        : '<div style="margin-bottom:10px">' + buildEditableListHTML(item.items || [], pid, "concernCat:" + idx, "Add item to " + item.name + "...") + '</div>';
+
+      return '<div class="aspect-card">' +
+        '<div class="aspect-head">' +
+          '<div class="aspect-name"><span class="legend-dot" style="background:' + col + '"></span>' + esc(item.name) + '</div>' +
+          '<div class="aspect-badges">' +
+            '<span class="pill" id="aspRate_' + kind + '_' + esc(pid) + '_' + idx + '">' + item.rating + ' / 5</span>' +
+            '<span class="pill lavender" id="aspWt_' + kind + '_' + esc(pid) + '_' + idx + '">' + shPct + '% wt</span>' +
+            '<span class="pill sky" id="aspPts_' + kind + '_' + esc(pid) + '_' + idx + '">+' + w.contribs[idx].toFixed(2) + ' pts</span>' +
+            '<button type="button" class="icon-del" data-del-aspect="' + kind + '" data-pid="' + esc(pid) + '" data-idx="' + idx + '" aria-label="Remove aspect">&times;</button>' +
+          '</div>' +
+        '</div>' +
+        subContent +
+        '<div class="mini-meter"><div class="mini-meter-fill" id="aspFill_' + kind + '_' + esc(pid) + '_' + idx + '" style="width:' + ((item.rating / 5) * 100) + '%;background:' + col + '"></div></div>' +
+        '<div class="dual-sliders">' +
+          '<div class="slider-ctrl">' +
+            '<div class="slider-ctrl-head"><span>' + (isEffort ? 'Effort Rating' : 'Concern Intensity') + ' (1–5)</span></div>' +
+            '<input type="range" min="1" max="5" step="1" value="' + item.rating + '" data-sb-range="' + kind + '" data-field="rating" data-pid="' + esc(pid) + '" data-idx="' + idx + '">' +
+          '</div>' +
+          '<div class="slider-ctrl">' +
+            '<div class="slider-ctrl-head"><span>Custom Weightage (0–100)</span></div>' +
+            '<div class="wt-row">' +
+              '<input type="range" min="0" max="100" step="1" value="' + item.weight + '" data-sb-range="' + kind + '" data-field="weight" data-pid="' + esc(pid) + '" data-idx="' + idx + '">' +
+              '<input type="number" class="wt-num" min="0" max="100" value="' + item.weight + '" data-sb-num="' + kind + '" data-pid="' + esc(pid) + '" data-idx="' + idx + '">' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var addAspectForm = isEffort
+      ? '<div class="add-row" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">' +
+          '<input type="text" id="newEffName_' + esc(pid) + '" placeholder="New weakness / habit...">' +
+          '<input type="text" id="newEffImp_' + esc(pid) + '" placeholder="Improvement action...">' +
+          '<button type="button" class="tint xs" data-add-aspect="effort" data-pid="' + esc(pid) + '">+ Add Aspect</button>' +
+        '</div>'
+      : '<div class="add-row" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">' +
+          '<input type="text" id="newConName_' + esc(pid) + '" placeholder="New concern category...">' +
+          '<button type="button" class="coral xs" data-add-aspect="concern" data-pid="' + esc(pid) + '">+ Add Category</button>' +
+        '</div>';
+
+    return '<section class="card">' +
+      '<div class="card-head">' +
+        '<h2 class="card-title"><span class="ico ' + (isEffort ? '' : 'coral') + '">' + (isEffort ? '&#8599;' : '?') + '</span> ' +
+          (isEffort ? 'Effort Ratings &amp; Weaknesses' : 'Concerns, Fears, Confusions &amp; Questions') + '</h2>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button type="button" class="soft xs" data-norm-wt="' + kind + '" data-pid="' + esc(pid) + '">Normalize 100%</button>' +
+          '<button type="button" class="soft xs" data-even-wt="' + kind + '" data-pid="' + esc(pid) + '">Even split</button>' +
+        '</div>' +
+      '</div>' +
+      syncBanner +
+      '<div class="gauge-box">' +
+        '<div class="gauge-top">' +
+          '<div><div class="hint">' + (isEffort ? 'Weighted Overall Effort' : 'Weighted Overall Concern Load') + '</div>' +
+          '<div class="gauge-num" id="sbNum_' + kind + '_' + esc(pid) + '">' + w.avg.toFixed(2) + ' / 5.0</div></div>' +
+          '<span class="pill' + pillCls + '" id="sbPill_' + kind + '_' + esc(pid) + '">' + pillText + '</span>' +
+        '</div>' +
+        '<div class="gauge-track-wrap">' +
+          '<div class="gauge-track"><div class="gauge-fill ' + (isEffort ? '' : 'coral') + '" id="sbFill_' + kind + '_' + esc(pid) + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+          '<div class="cat-dangle-anchor">' +
+            '<div class="cat-dangle-pos' + (showCat ? '' : ' hidden-cat') + '" id="catPos_sb_' + kind + '_' + esc(pid) + '" style="left:' + clamp(pct, 10, 90) + '%">' +
+              '<div class="cat-pendulum" id="catPend_sb_' + kind + '_' + esc(pid) + '">' + renderDoodleCatSVG("dangle", moodObj.mood, moodObj.sound) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="prop-wrap">' +
+          '<div class="prop-label"><span>Proportional Weightage Split (100%)</span><span>Custom weights normalized automatically</span></div>' +
+          '<div class="prop-bar">' + segs + '</div>' +
+          '<div class="prop-legend">' + legends + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="aspect-list">' + aspectCards + '</div>' +
+      addAspectForm +
+    '</section>';
+  }
+
+  function getGrowthCards(p, pid){
+    var c1 = buildScoreboardCardHTML(p, pid, "effort");
+    var c2 = buildScoreboardCardHTML(p, pid, "concern");
+    var c3 = '<section class="card">' +
+      '<div class="card-head"><h2 class="card-title"><span class="ico">&#10140;</span> Daily Efforts &amp; Resolution Plan</h2></div>' +
+      '<div class="two-col">' +
+        '<div class="sub-box"><h3>Daily Efforts</h3>' + buildEditableListHTML(p.efforts, pid, "efforts", "Add daily effort...") + '</div>' +
+        '<div class="sub-box"><h3>How I Will Resolve Concerns</h3>' + buildEditableListHTML(p.resolve, pid, "resolve", "Add resolution step...") + '</div>' +
+      '</div>' +
+    '</section>';
+    return [
+      {label: "Effort Scoreboard", html: c1},
+      {label: "Concern Scoreboard", html: c2},
+      {label: "Daily Efforts & Resolution Plan", html: c3}
+    ];
+  }
+
+  // Progressive Disclosure Wrapper
+  function renderProgressiveCards(cards){
+    var shown = Math.min(cards.length, Math.max(1, getRevealedCount()));
+    var out = "";
+    for (var i = 0; i < shown; i++) out += cards[i].html;
+    var remaining = cards.length - shown;
+    if (remaining > 0){
+      out += '<div class="load-more-wrap">' +
+        '<button type="button" class="load-more-btn" data-load-more="1">+ Load more &middot; ' + esc(cards[shown].label) + ' (' + remaining + ' remaining)</button>' +
+        '<div class="load-more-links">' +
+          '<button type="button" class="text-btn" data-load-all="' + cards.length + '">Show all sections</button>' +
+          (shown > 1 ? '<button type="button" class="text-btn" data-load-less="1">Show less</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="print-only-stage">';
+      for (var j = shown; j < cards.length; j++) out += cards[j].html;
+      out += '</div>';
+    } else if (cards.length > 1){
+      out += '<div class="load-more-wrap"><button type="button" class="text-btn" data-load-less="1">&#8593; Collapse back to minimal view</button></div>';
+    }
+    return out;
+  }
+
+  // TAB 4: Exactly 5 Friend Slots
+  function getInitials(name, slotNum){
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "0" + slotNum;
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function renderFriendsTab(){
+    if (activeFriendId){
+      var f = getPerson(activeFriendId);
+      if (!f || f.id === "me" || !f.filled){ activeFriendId = null; return renderFriendsTab(); }
+      var headerCard = '<section class="card" style="padding:22px 26px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
+          '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+            '<button type="button" class="soft xs" data-back-friends="1">&larr; All 5 Slots</button>' +
+            '<strong style="font-family:var(--serif);font-size:1.1rem">' + esc(f.name) + '</strong>' +
+            '<span class="hint">Slot 0' + f.slotNum + ' &middot; ' + esc(f.branch || "Peer") + '</span>' +
+          '</div>' +
+          '<button type="button" class="coral xs" data-clear-slot="' + esc(f.id) + '">Clear Slot</button>' +
+        '</div>' +
+        '<div class="friend-tabs">' +
+          '<button type="button" class="nav-btn' + (friendSubTab === "profile" ? " on" : "") + '" data-friend-sub="profile">&#9673; Profile &amp; Identity</button>' +
+          '<button type="button" class="nav-btn' + (friendSubTab === "fulfilling" ? " on" : "") + '" data-friend-sub="fulfilling">&#9728; Fulfilling Life &amp; Path</button>' +
+          '<button type="button" class="nav-btn' + (friendSubTab === "growth" ? " on" : "") + '" data-friend-sub="growth">&#8599; Growth &amp; Scoreboards</button>' +
+        '</div>' +
+      '</section>';
+
+      var cards = friendSubTab === "profile"
+        ? getProfileCards(f, f.id)
+        : (friendSubTab === "fulfilling" ? getFulfillingCards(f, f.id) : getGrowthCards(f, f.id));
+      return headerCard + renderProgressiveCards(cards);
+    }
+
+    var cardsHtml = state.friends.map(function(f, idx){
+      var col = SLOT_COLORS[idx % SLOT_COLORS.length];
+      var slotCode = "0" + (idx + 1);
+      if (!f.filled){
+        return '<button type="button" class="friend-card empty-slot" data-setup-slot="' + esc(f.id) + '">' +
+          '<div class="friend-top">' +
+            '<div class="slot-badge" style="background:' + col + ';opacity:0.45">' + slotCode + '</div>' +
+            '<div style="min-width:0;flex:1">' +
+              '<div style="font-family:var(--serif);font-weight:700;font-size:1.02rem">Friend Slot ' + slotCode + '</div>' +
+              '<div class="hint">Ready to fill with a peer&#39;s details &amp; reflections</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+            '<span class="pill lavender">Open Slot</span>' +
+            '<span style="font-size:0.82rem;font-weight:750;color:var(--accent-deep)">Set Up Friend &rarr;</span>' +
+          '</div>' +
+        '</button>';
+      }
+      var sp = getSpectrumInfo(f.happinessScore);
+      return '<button type="button" class="friend-card" data-open-friend="' + esc(f.id) + '">' +
+        '<div class="friend-top">' +
+          '<div class="slot-badge" style="background:' + col + '">' + esc(getInitials(f.name, idx + 1)) + '</div>' +
+          '<div style="min-width:0;flex:1">' +
+            '<div style="font-family:var(--serif);font-weight:700;font-size:1.04rem">' + esc(f.name) + '</div>' +
+            '<div class="hint">' + esc(f.branch || "Student") + '</div>' +
+            '<div class="hint">' + esc(f.college || "") + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<span class="pill ' + sp.pillClass + '">' + f.happinessScore + '/100 &middot; ' + esc(sp.label) + '</span>' +
+          '<span style="font-size:0.82rem;font-weight:750;color:var(--accent-deep)">Open Profile &rarr;</span>' +
+        '</div>' +
+      '</button>';
+    }).join("");
+
+    var filledCount = state.friends.filter(function(x){ return x.filled; }).length;
+    return '<section class="card" style="margin-top:22px">' +
+      '<div class="cat-peek">' + renderDoodleCatSVG("peek", "happy", "Meow") + '</div>' +
+      '<div class="card-head">' +
+        '<h2 class="card-title"><span class="ico lavender">&#9825;</span> Peer Perspectives &middot; 5 Friend Slots</h2>' +
+        '<span class="pill">' + filledCount + ' / 5 filled</span>' +
+      '</div>' +
+      '<div class="friend-grid">' + cardsHtml + '</div>' +
+    '</section>';
+  }
+
+  function renderNav(){
+    var tabs = [
+      {id: "profile", icon: "&#9673;", label: "Profile & Identity"},
+      {id: "fulfilling", icon: "&#9728;", label: "Fulfilling Life & Path"},
+      {id: "growth", icon: "&#8599;", label: "Growth & Scoreboards"},
+      {id: "friends", icon: "&#9825;", label: "Friends (5)"}
+    ];
+    qs("#mainNav").innerHTML = tabs.map(function(t){
+      var on = currentTab === t.id;
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="nav-btn' + (on ? ' on' : '') + '" data-tab="' + t.id + '">' + t.icon + ' ' + t.label + '</button>';
+    }).join("");
+  }
+
+  function render(){
+    try {
+      renderNav();
+      var body = "";
+      if (currentTab === "profile") body = renderProgressiveCards(getProfileCards(state.me, "me"));
+      else if (currentTab === "fulfilling") body = renderProgressiveCards(getFulfillingCards(state.me, "me"));
+      else if (currentTab === "growth") body = renderProgressiveCards(getGrowthCards(state.me, "me"));
+      else body = renderFriendsTab();
+
+      var saveHint = storageOk ? "Auto-saved in browser" : "Session mode (sandboxed preview)";
+      qs("#app").innerHTML = '<div class="view-stack">' +
+        '<div class="status-bar"><span class="hint">' + saveHint + '</span></div>' +
+        body +
+      '</div>';
+
+      var pid = activeFriendId || "me";
+      if (qs("#claritySvg_" + pid)) updateFulfillingInPlace(pid, null);
+    } catch(err){
+      qs("#app").innerHTML = '<div class="card"><h3>Display recovery</h3><p class="hint">' + esc(err && err.message ? err.message : String(err)) + '</p></div>';
+    }
+  }
+
+  // Modal Helper
+  var modalSubmitHandler = null;
+  function openModal(title, fieldsHtml, onSubmit){
+    qs("#modalTitle").textContent = title;
+    qs("#modalForm").innerHTML = fieldsHtml +
+      '<div class="modal-actions">' +
+        '<button type="button" class="soft" id="modalCancelBtn">Cancel</button>' +
+        '<button type="submit">Save</button>' +
+      '</div>';
+    modalSubmitHandler = onSubmit;
+    qs("#modalBackdrop").classList.add("open");
+    var cbtn = qs("#modalCancelBtn");
+    if (cbtn) cbtn.addEventListener("click", closeModal);
+  }
+  function closeModal(){
+    qs("#modalBackdrop").classList.remove("open");
+    modalSubmitHandler = null;
+  }
+  qs("#closeModalBtn").addEventListener("click", closeModal);
+  qs("#modalBackdrop").addEventListener("click", function(e){
+    if (e.target === e.currentTarget) closeModal();
+  });
+  qs("#modalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (modalSubmitHandler) modalSubmitHandler(new FormData(e.currentTarget));
+    closeModal();
+    scheduleSave(true);
+    render();
+  });
+
+  // Smooth rAF-batched Slider Handling
+  var pendingRaf = null;
+  var pendingJobs = {};
+  function queueRafJob(key, fn){
+    pendingJobs[key] = fn;
+    if (!pendingRaf){
+      pendingRaf = window.requestAnimationFrame(function(){
+        pendingRaf = null;
+        var jobs = pendingJobs;
+        pendingJobs = {};
+        for (var k in jobs){
+          if (Object.prototype.hasOwnProperty.call(jobs, k)) jobs[k]();
+        }
+      });
+    }
+  }
+
+  document.addEventListener("input", function(e){
+    var el = e.target;
+    if (!el) return;
+
+    if (el.hasAttribute("data-spectrum")){
+      var pid = el.getAttribute("data-pid");
+      var field = el.getAttribute("data-spectrum");
+      var p = getPerson(pid);
+      var newVal = clamp(Number(el.value) || 0, 0, 100);
+      var keyPos = field + "_" + pid;
+      var prev = lastSliderPos[keyPos] != null ? lastSliderPos[keyPos] : p[field];
+      var delta = newVal - prev;
+      lastSliderPos[keyPos] = newVal;
+      p[field] = newVal;
+      queueRafJob("spec_" + pid, function(){
+        updateFulfillingInPlace(pid, field);
+        kickPendulum("catPend_" + field + "_" + pid, delta);
+      });
+      scheduleSave(false);
+      return;
+    }
+
+    if (el.hasAttribute("data-sb-range")){
+      var kind = el.getAttribute("data-sb-range");
+      var field2 = el.getAttribute("data-field");
+      var pid2 = el.getAttribute("data-pid");
+      var idx = Number(el.getAttribute("data-idx"));
+      var p2 = getPerson(pid2);
+      var arr = kind === "effort" ? p2.weaknesses : p2.concernItems;
+      if (!arr[idx]) return;
+      var oldAvg = computeWeighted(arr).avg;
+      var val = Number(el.value) || 0;
+      arr[idx][field2] = field2 === "rating" ? clamp(val, 1, 5) : clamp(val, 0, 100);
+      if (field2 === "weight"){
+        var numInput = qs('input[data-sb-num="' + kind + '"][data-pid="' + pid2 + '"][data-idx="' + idx + '"]');
+        if (numInput) numInput.value = arr[idx].weight;
+      }
+      var newAvg = computeWeighted(arr).avg;
+      queueRafJob("sb_" + kind + "_" + pid2, function(){
+        updateScoreboardInPlace(pid2, kind, true);
+        kickPendulum("catPend_sb_" + kind + "_" + pid2, (newAvg - oldAvg) * 18);
+      });
+      scheduleSave(false);
+      return;
+    }
+
+    if (el.hasAttribute("data-sb-num")){
+      var kind3 = el.getAttribute("data-sb-num");
+      var pid3 = el.getAttribute("data-pid");
+      var idx3 = Number(el.getAttribute("data-idx"));
+      var p3 = getPerson(pid3);
+      var arr3 = kind3 === "effort" ? p3.weaknesses : p3.concernItems;
+      if (!arr3[idx3]) return;
+      arr3[idx3].weight = clamp(Number(el.value) || 0, 0, 100);
+      var rng = qs('input[data-sb-range="' + kind3 + '"][data-field="weight"][data-pid="' + pid3 + '"][data-idx="' + idx3 + '"]');
+      if (rng) rng.value = arr3[idx3].weight;
+      queueRafJob("sb_" + kind3 + "_" + pid3, function(){ updateScoreboardInPlace(pid3, kind3, true); });
+      scheduleSave(false);
+      return;
+    }
+
+    if (el.hasAttribute("data-step-note")){
+      var pid4 = el.getAttribute("data-pid");
+      var f4 = el.getAttribute("data-step-note");
+      getPerson(pid4)[f4] = el.value;
+      scheduleSave(false);
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    var el = e.target;
+    if (!el) return;
+    if (el.hasAttribute("data-spectrum") || el.hasAttribute("data-sb-range") || el.hasAttribute("data-sb-num")){
+      scheduleSave(true);
+      return;
+    }
+    if (el.hasAttribute("data-step-select")){
+      var pid = el.getAttribute("data-pid");
+      var field = el.getAttribute("data-step-select");
+      var p = getPerson(pid);
+      if (el.value === "__custom__"){
+        openModal("Custom Step Option",
+          '<div class="field"><label>Enter your custom choice</label><input type="text" name="customVal" required placeholder="Type your custom option..."></div>',
+          function(fd){
+            var v = String(fd.get("customVal") || "").trim();
+            if (v) p[field] = v;
+          }
+        );
+      } else {
+        p[field] = el.value;
+        scheduleSave(true);
+        render();
+      }
+    }
+  });
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+
+    if (btn.hasAttribute("data-tab")){
+      currentTab = btn.getAttribute("data-tab");
+      if (currentTab !== "friends") activeFriendId = null;
+      render();
+      window.scrollTo(0, 0);
+    } else if (btn.hasAttribute("data-goto-tab")){
+      var target = btn.getAttribute("data-goto-tab");
+      if (activeFriendId) friendSubTab = target;
+      else currentTab = target;
+      render();
+      window.scrollTo(0, 0);
+    } else if (btn.hasAttribute("data-load-more")){
+      setRevealedCount(getRevealedCount() + 1);
+      render();
+    } else if (btn.hasAttribute("data-load-all")){
+      setRevealedCount(Number(btn.getAttribute("data-load-all")) || 10);
+      render();
+    } else if (btn.hasAttribute("data-load-less")){
+      setRevealedCount(1);
+      render();
+      window.scrollTo(0, 0);
+    } else if (btn.hasAttribute("data-add-detail")){
+      var pidD = btn.getAttribute("data-add-detail");
+      var lblEl = qs("#custLbl_" + pidD), valEl = qs("#custVal_" + pidD);
+      var lbl = lblEl ? lblEl.value.trim() : "", val = valEl ? valEl.value.trim() : "";
+      if (!lbl || !val) return;
+      var pD = getPerson(pidD);
+      if (!pD.customDetails) pD.customDetails = [];
+      pD.customDetails.push({label: lbl, value: val});
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-del-detail")){
+      var pidDD = btn.getAttribute("data-pid");
+      getPerson(pidDD).customDetails.splice(Number(btn.getAttribute("data-del-detail")), 1);
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-add-list")){
+      var key = btn.getAttribute("data-add-list");
+      var pidL = btn.getAttribute("data-pid");
+      var inp = qs('input[data-add-input="' + key + '"][data-pid="' + pidL + '"]');
+      var txt = inp ? inp.value.trim() : "";
+      if (!txt) return;
+      var pL = getPerson(pidL);
+      if (key.indexOf("concernCat:") === 0){
+        var ci = Number(key.split(":")[1]);
+        if (pL.concernItems[ci]) pL.concernItems[ci].items.push(txt);
+      } else {
+        if (!pL[key]) pL[key] = [];
+        pL[key].push(txt);
+      }
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-del-list")){
+      var keyD = btn.getAttribute("data-del-list");
+      var pidDL = btn.getAttribute("data-pid");
+      var idxDL = Number(btn.getAttribute("data-idx"));
+      var pDL = getPerson(pidDL);
+      if (keyD.indexOf("concernCat:") === 0){
+        var ci2 = Number(keyD.split(":")[1]);
+        if (pDL.concernItems[ci2]) pDL.concernItems[ci2].items.splice(idxDL, 1);
+      } else if (pDL[keyD]){
+        pDL[keyD].splice(idxDL, 1);
+      }
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-add-ref")){
+      var pidR = btn.getAttribute("data-add-ref");
+      var rq = qs("#refQ_" + pidR), ra = qs("#refA_" + pidR);
+      var qv = rq ? rq.value.trim() : "", av = ra ? ra.value.trim() : "";
+      if (!qv || !av) return;
+      getPerson(pidR).reflections.push({q: qv, a: av});
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-del-ref")){
+      getPerson(btn.getAttribute("data-pid")).reflections.splice(Number(btn.getAttribute("data-del-ref")), 1);
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-add-aspect")){
+      var kindA = btn.getAttribute("data-add-aspect");
+      var pidA = btn.getAttribute("data-pid");
+      var pA = getPerson(pidA);
+      if (kindA === "effort"){
+        var ne = qs("#newEffName_" + pidA), ni = qs("#newEffImp_" + pidA);
+        var nm = ne ? ne.value.trim() : "";
+        if (!nm) return;
+        pA.weaknesses.push({id: uid(), name: nm, improve: (ni ? ni.value.trim() : "") || "Daily consistent practice.", rating: 3, weight: 25});
+      } else {
+        var nc = qs("#newConName_" + pidA);
+        var cnm = nc ? nc.value.trim() : "";
+        if (!cnm) return;
+        pA.concernItems.push({id: uid(), name: cnm, rating: 3, weight: 20, items: []});
+      }
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-del-aspect")){
+      var kindDA = btn.getAttribute("data-del-aspect");
+      var pidDA = btn.getAttribute("data-pid");
+      var idxDA = Number(btn.getAttribute("data-idx"));
+      var pDA = getPerson(pidDA);
+      if (kindDA === "effort") pDA.weaknesses.splice(idxDA, 1);
+      else pDA.concernItems.splice(idxDA, 1);
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-norm-wt")){
+      var kindN = btn.getAttribute("data-norm-wt");
+      var pN = getPerson(btn.getAttribute("data-pid"));
+      var arrN = kindN === "effort" ? pN.weaknesses : pN.concernItems;
+      if (!arrN.length) return;
+      var wN = computeWeighted(arrN), sum = 0;
+      for (var i = 0; i < arrN.length; i++){
+        var v = i === arrN.length - 1 ? Math.max(0, 100 - sum) : Math.round(wN.shares[i] * 100);
+        arrN[i].weight = v;
+        sum += v;
+      }
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-even-wt")){
+      var kindE = btn.getAttribute("data-even-wt");
+      var pE = getPerson(btn.getAttribute("data-pid"));
+      var arrE = kindE === "effort" ? pE.weaknesses : pE.concernItems;
+      if (!arrE.length) return;
+      var base = Math.floor(100 / arrE.length), rem = 100 - base * arrE.length;
+      for (var k = 0; k < arrE.length; k++) arrE[k].weight = base + (k < rem ? 1 : 0);
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-open-friend")){
+      activeFriendId = btn.getAttribute("data-open-friend");
+      friendSubTab = "profile";
+      render();
+      window.scrollTo(0, 0);
+    } else if (btn.hasAttribute("data-back-friends")){
+      activeFriendId = null;
+      render();
+    } else if (btn.hasAttribute("data-friend-sub")){
+      friendSubTab = btn.getAttribute("data-friend-sub");
+      render();
+    } else if (btn.hasAttribute("data-setup-slot")){
+      var slotId = btn.getAttribute("data-setup-slot");
+      var slotObj = getPerson(slotId);
+      openModal("Set Up Friend Slot 0" + slotObj.slotNum,
+        '<div class="field"><label>Name</label><input type="text" name="name" required placeholder="Friend&#39;s name"></div>' +
+        '<div class="field"><label>Roll Number</label><input type="text" name="roll" placeholder="Roll number"></div>' +
+        '<div class="field"><label>Branch / Programme</label><input type="text" name="branch" placeholder="e.g., B.Tech CSE"></div>' +
+        '<div class="field"><label>Year / Batch</label><input type="text" name="year" placeholder="e.g., Semester 4"></div>' +
+        '<div class="field"><label>College</label><input type="text" name="college" placeholder="University name"></div>' +
+        '<div class="field"><label>Email</label><input type="text" name="email" placeholder="name@example.edu"></div>',
+        function(fd){
+          slotObj.name = String(fd.get("name") || "").trim();
+          slotObj.roll = String(fd.get("roll") || "").trim();
+          slotObj.branch = String(fd.get("branch") || "").trim();
+          slotObj.year = String(fd.get("year") || "").trim();
+          slotObj.college = String(fd.get("college") || "").trim();
+          slotObj.email = String(fd.get("email") || "").trim();
+          slotObj.filled = true;
+          activeFriendId = slotObj.id;
+          friendSubTab = "profile";
+        }
+      );
+    } else if (btn.hasAttribute("data-clear-slot")){
+      var clrId = btn.getAttribute("data-clear-slot");
+      if (!btn.getAttribute("data-armed")){
+        btn.setAttribute("data-armed", "1");
+        btn.textContent = "Tap again to clear";
+        return;
+      }
+      for (var s = 0; s < state.friends.length; s++){
+        if (state.friends[s].id === clrId){
+          state.friends[s] = makePersonBase(clrId, state.friends[s].slotNum, false);
+          break;
+        }
+      }
+      activeFriendId = null;
+      scheduleSave(true);
+      render();
+    } else if (btn.hasAttribute("data-edit-profile")){
+      var pE2 = getPerson(btn.getAttribute("data-edit-profile"));
+      openModal("Edit Details",
+        '<div class="field"><label>Name</label><input type="text" name="name" value="' + esc(pE2.name) + '" required></div>' +
+        '<div class="field"><label>Roll Number</label><input type="text" name="roll" value="' + esc(pE2.roll) + '"></div>' +
+        '<div class="field"><label>Branch / Programme</label><input type="text" name="branch" value="' + esc(pE2.branch) + '"></div>' +
+        '<div class="field"><label>Batch / Year</label><input type="text" name="year" value="' + esc(pE2.year) + '"></div>' +
+        '<div class="field"><label>Institution</label><input type="text" name="college" value="' + esc(pE2.college) + '"></div>' +
+        '<div class="field"><label>Email</label><input type="text" name="email" value="' + esc(pE2.email) + '"></div>',
+        function(fd){
+          pE2.name = String(fd.get("name") || "").trim() || pE2.name;
+          pE2.roll = String(fd.get("roll") || "").trim();
+          pE2.branch = String(fd.get("branch") || "").trim();
+          pE2.year = String(fd.get("year") || "").trim();
+          pE2.college = String(fd.get("college") || "").trim();
+          pE2.email = String(fd.get("email") || "").trim();
+        }
+      );
+    } else if (btn.hasAttribute("data-edit-mentor")){
+      var m = state.me.mentor;
+      openModal("Edit Mentor Details",
+        '<div class="field"><label>Mentor Name</label><input type="text" name="name" value="' + esc(m.name) + '" required></div>' +
+        '<div class="field"><label>Emp ID</label><input type="text" name="empId" value="' + esc(m.empId) + '"></div>' +
+        '<div class="field"><label>Designation</label><input type="text" name="designation" value="' + esc(m.designation) + '"></div>' +
+        '<div class="field"><label>Department</label><input type="text" name="department" value="' + esc(m.department) + '"></div>' +
+        '<div class="field"><label>Email</label><input type="text" name="email" value="' + esc(m.email) + '"></div>',
+        function(fd){
+          m.name = String(fd.get("name") || "").trim();
+          m.empId = String(fd.get("empId") || "").trim();
+          m.designation = String(fd.get("designation") || "").trim();
+          m.department = String(fd.get("department") || "").trim();
+          m.email = String(fd.get("email") || "").trim();
+        }
+      );
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    var el = e.target;
+    if (el && el.hasAttribute("data-add-input")){
+      e.preventDefault();
+      var k = el.getAttribute("data-add-input");
+      var pid = el.getAttribute("data-pid");
+      var b = qs('button[data-add-list="' + k + '"][data-pid="' + pid + '"]');
+      if (b) b.click();
+    }
+  });
+
+  // Sunlit Meadow / Moonlit Meadow Theme Toggle (defaults to Sunlit Meadow)
+  function isDark(){
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+  function syncTheme(){
+    qs("#themeBtn").innerHTML = isDark() ? "&#9728; Sunlit Meadow" : "&#9790; Moonlit Meadow";
+  }
+  syncTheme();
+  qs("#themeBtn").addEventListener("click", function(){
+    document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
+    syncTheme();
+  });
+  qs("#printBtn").addEventListener("click", function(){
+    window.print();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
