@@ -598,7 +598,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
 (function(){
   "use strict";
 
-  var STORAGE_KEY = "uhv-meadow-final-v13";
+  var STORAGE_KEY = "uhv-meadow-final-v14";
   var STEP1_OPTS = ["Studying","Doing internship","Practicing","Attending coaching","Doing articleship","Doing MBA","Researching","Painting"];
   var STEP2_OPTS = ["Engineer","Doctor","Farmer","IAS Officer","Lawyer","Businessman","Scientist","Artist"];
   var STEP3_OPTS = ["Get Money","Earn Name, Fame","Do Research, Innovation","Take care of your parents","Make your family/nation proud","Gain Expertise in area of your choice","Earn your living well","Live with Self Respect","Get Power in society","Earn Respect","Get Satisfaction"];
@@ -764,113 +764,9 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       "Questions: reflect regularly and learn from professors, seniors and books"
     ];
 
-    // Slot 01: Peer 01
-    var f1 = makePersonBase("friend_slot_1", 1, true);
-    f1.name = "Peer 01";
-    f1.roll = "";
-    f1.branch = "AI & Law";
-    f1.year = "";
-    f1.college = "";
-    f1.email = "";
-    f1.am = ["Undergraduate student exploring AI and Law","Interested in both technology and the law","A calm, thoughtful listener","Still learning to speak up more in class"];
-    f1.want = ["A lawyer or policy specialist who understands technology","Confident in public speaking and debate","A reliable friend and teammate"];
-    f1.aspirations = ["Build a career where technology and law meet","Understand how AI should be regulated","Grow in academic and speaking confidence"];
-    f1.family = ["Study seriously and complete the degree well","Build a stable and respected career"];
-    f1.friendsExp = ["Be a dependable friend","Stay in touch and make time for the group"];
-    f1.nation = ["Help shape fair rules for new technology","Use legal and technical knowledge responsibly"];
-    f1.achievements = ["Secured admission to an interdisciplinary AI and Law programme","Completed the first semester of the programme","Started exploring how technology and law connect"];
-    f1.step1Choice = "Studying";
-    f1.step1Note = "Attending classes, keeping up with legal readings, and building phone-free study blocks.";
-    f1.step2Choice = "Lawyer";
-    f1.step2Note = "Becoming a confident lawyer or policy specialist who understands AI and technology.";
-    f1.step3Choice = "Make your family/nation proud";
-    f1.step3Note = "Working on fair technology governance, meaningful cases, and stable career growth.";
-    f1.happinessScore = 78;
-    f1.clarityScore = 72;
-    f1.step4Note = "Living with continuous happiness, inner confidence, and prosperity.";
-    f1.gapCheck = {
-      wantHappy: "Yes, Always",
-      areHappy: "Sometimes",
-      wantProsperous: "Yes, Always",
-      areProsperous: "Sometimes",
-      wantContinuity: "Yes, Always",
-      hasContinuity: "Not Yet",
-      whyGap: "Workload spikes and screen-time distractions interrupt steady peace of mind even when long-term goals are clear.",
-      gapDirection: "Getting Filled Up",
-      actionNote: "Building phone-free study routines and reflecting weekly on whether daily actions bring real well-being."
-    };
-    f1.reflections = [
-      {q: "Do I take any steps for being unhappy or deprived?", a: "Putting off studying and spending too long on my phone creates stress close to deadlines."},
-      {q: "Am I choosing steps with clarity?", a: "Still developing clarity — checking whether my study routine supports genuine well-being, not just grades."}
-    ];
-    f1.weaknesses = [
-      {id: "vw1", name: "Procrastination", improve: "Plan the week and start with the hardest task first.", rating: 3, weight: 35},
-      {id: "vw2", name: "Screen Time", improve: "Keep fixed phone-free study blocks.", rating: 4, weight: 35},
-      {id: "vw3", name: "Speaking Up", improve: "Take part in one class discussion every week.", rating: 3, weight: 30}
-    ];
-    f1.concernItems = [
-      {id: "vc1", name: "Concerns", rating: 3, weight: 30, items: ["Keeping up with both law readings and technical topics","Managing time across semester deadlines"]},
-      {id: "vc2", name: "Fears", rating: 2, weight: 20, items: ["Falling behind in a demanding programme"]},
-      {id: "vc3", name: "Confusions", rating: 3, weight: 25, items: ["How much to focus on technology versus law"]},
-      {id: "vc4", name: "Questions", rating: 3, weight: 25, items: ["What does a meaningful career in AI and law look like?"]}
-    ];
-    f1.efforts = ["Follow a weekly study plan.","Ask professors and seniors for guidance.","Read and write a little every day."];
-    f1.resolve = ["Concerns: break readings into daily targets","Confusions: talk to seniors in technology law"];
-
-    // Slot 02: Peer 02
-    var f2 = makePersonBase("friend_slot_2", 2, true);
-    f2.name = "Peer 02";
-    f2.roll = "";
-    f2.branch = "Business Administration";
-    f2.year = "";
-    f2.college = "";
-    f2.email = "";
-    f2.am = ["Undergraduate Business Administration student","Interested in management, marketing and how organisations grow","Collaborative teammate who enjoys presentations"];
-    f2.want = ["A capable business leader who makes ethical decisions","Confident in networking, negotiation and public speaking","Financially disciplined and calm under workplace pressure"];
-    f2.aspirations = ["Build a strong career in business management and strategy","Develop leadership and financial decision-making skills","Graduate with clarity on career or MBA goals"];
-    f2.family = ["Complete the BBA degree well and enter a stable career","Become financially independent"];
-    f2.friendsExp = ["Stay supportive, approachable and dependable","Keep the group connected beyond college"];
-    f2.nation = ["Practice ethical business and responsible leadership","Contribute to community well-being"];
-    f2.achievements = ["Reached the final year of an undergraduate business programme","Developed teamwork and presentation experience","Built practical understanding of management fundamentals"];
-    f2.step1Choice = "Doing MBA";
-    f2.step1Note = "Balancing final-semester BBA coursework with interview practice and case studies.";
-    f2.step2Choice = "Businessman";
-    f2.step2Note = "Becoming an ethical, capable business manager and confident communicator.";
-    f2.step3Choice = "Earn your living well";
-    f2.step3Note = "Securing a strong career launch or higher-studies path with financial independence.";
-    f2.happinessScore = 74;
-    f2.clarityScore = 68;
-    f2.step4Note = "Experiencing lasting happiness, peace of mind, and true prosperity.";
-    f2.gapCheck = {
-      wantHappy: "Yes, Always",
-      areHappy: "Sometimes",
-      wantProsperous: "Yes, Always",
-      areProsperous: "Sometimes",
-      wantContinuity: "Yes, Always",
-      hasContinuity: "Not Yet",
-      whyGap: "Comparing career paths and dealing with final-semester placement pressure creates alternating confidence and doubt.",
-      gapDirection: "Getting Filled Up",
-      actionNote: "Separating peer pressure from genuine personal values and preparing steadily with clear weekly milestones."
-    };
-    f2.reflections = [
-      {q: "Do I take any steps for being unhappy or deprived?", a: "Letting distractions or last-minute pressure push aside structured career prep causes avoidable stress."},
-      {q: "Am I choosing steps with clarity?", a: "Ensuring career choices are guided by genuine personal fit and values rather than peer pressure."}
-    ];
-    f2.weaknesses = [
-      {id: "sw1", name: "Last-Minute Prep", improve: "Set personal deadlines two days ahead of submissions.", rating: 4, weight: 35},
-      {id: "sw2", name: "Interview Self-Doubt", improve: "Practice mock interviews and review business cases weekly.", rating: 3, weight: 30},
-      {id: "sw3", name: "Distractions", improve: "Use dedicated focus blocks for resume and skill building.", rating: 4, weight: 35}
-    ];
-    f2.concernItems = [
-      {id: "sc1", name: "Concerns", rating: 4, weight: 35, items: ["Securing the right placement or next step after graduation","Balancing final-semester academics with career prep"]},
-      {id: "sc2", name: "Fears", rating: 3, weight: 20, items: ["Making a rushed career choice without clarity"]},
-      {id: "sc3", name: "Confusions", rating: 3, weight: 25, items: ["Entering the workforce immediately vs. pursuing an MBA"]},
-      {id: "sc4", name: "Questions", rating: 3, weight: 20, items: ["What work environment will help me learn and grow fastest?"]}
-    ];
-    f2.efforts = ["Follow a structured weekly plan for academics and career prep.","Seek advice from faculty, alumni and working professionals.","Stay consistent with health, sleep and reflection."];
-    f2.resolve = ["Concerns: break placement prep into daily milestones","Confusions: compare paths with MBA and industry alumni"];
-
-    // Slots 03, 04, 05: Ready-to-fill slots
+    // Slots 01–05: Clean, ready-to-fill peer slots
+    var f1 = makePersonBase("friend_slot_1", 1, false);
+    var f2 = makePersonBase("friend_slot_2", 2, false);
     var f3 = makePersonBase("friend_slot_3", 3, false);
     var f4 = makePersonBase("friend_slot_4", 4, false);
     var f5 = makePersonBase("friend_slot_5", 5, false);
