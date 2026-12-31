@@ -576,14 +576,13 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
   <div id="app">
     <div class="card">
       <h2 class="card-title"><span class="ico">&#9673;</span> Universal Human Values Assignment</h2>
-      <p><strong>Student:</strong> Napari Prasheel Kumar (2025148653) &middot; B.Tech CSE (Batch 2025–2029) &middot; GITAM Hyderabad</p>
-      <p><strong>Mentor:</strong> Prof. Chinmaya Prasad Padhy (Emp ID: 10225, Dept. of MECH)</p>
+      <p>Interactive self-exploration dashboard for Universal Human Values.</p>
       <p class="hint">Loading interactive dashboard&hellip; If previewing in a JavaScript-blocked viewer, download this HTML file and open it in Chrome, Edge, or Safari.</p>
     </div>
   </div>
 </main>
 
-<footer>Universal Human Values Assignment &middot; Napari Prasheel Kumar (2025148653)</footer>
+<footer>Universal Human Values Assignment &middot; Self-Exploration Dashboard</footer>
 
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
@@ -599,7 +598,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
 (function(){
   "use strict";
 
-  var STORAGE_KEY = "uhv-meadow-final-v12";
+  var STORAGE_KEY = "uhv-meadow-final-v13";
   var STEP1_OPTS = ["Studying","Doing internship","Practicing","Attending coaching","Doing articleship","Doing MBA","Researching","Painting"];
   var STEP2_OPTS = ["Engineer","Doctor","Farmer","IAS Officer","Lawyer","Businessman","Scientist","Artist"];
   var STEP3_OPTS = ["Get Money","Earn Name, Fame","Do Research, Innovation","Take care of your parents","Make your family/nation proud","Gain Expertise in area of your choice","Earn your living well","Live with Self Respect","Get Power in society","Earn Respect","Get Satisfaction"];
@@ -667,21 +666,21 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
 
   function makeSeed(){
     var me = makePersonBase("me", 0, true);
-    me.name = "Napari Prasheel Kumar";
-    me.roll = "2025148653";
-    me.branch = "B.Tech · CSE (GSCSE)";
-    me.year = "Batch 2025–2029";
-    me.college = "GITAM (Deemed to be University), Hyderabad";
-    me.email = "pnapari@student.gitam.edu";
+    me.name = "";
+    me.roll = "";
+    me.branch = "";
+    me.year = "";
+    me.college = "";
+    me.email = "";
     me.mentor = {
-      name: "Chinmaya Prasad Padhy",
-      empId: "10225",
-      designation: "Professor",
-      department: "MECH",
-      email: "cpadhy@gitam.edu"
+      name: "",
+      empId: "",
+      designation: "",
+      department: "",
+      email: ""
     };
     me.am = [
-      "A B.Tech Computer Science student at GITAM Hyderabad",
+      "An undergraduate Computer Science student",
       "Curious about how computers, software, and systems work",
       "A learner who enjoys hands-on projects",
       "Still building consistency in my daily routine"
@@ -711,7 +710,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       "Contribute positively to my community"
     ];
     me.achievements = [
-      "Secured admission to B.Tech CSE at GITAM Hyderabad",
+      "Secured admission to an undergraduate Computer Science programme",
       "Started building hands-on coding habits and technical projects",
       "Took active steps toward self-reflection and structured personal growth"
     ];
@@ -765,21 +764,21 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
       "Questions: reflect regularly and learn from professors, seniors and books"
     ];
 
-    // Slot 01: Varshit Gaddam
+    // Slot 01: Peer 01
     var f1 = makePersonBase("friend_slot_1", 1, true);
-    f1.name = "Varshit Gaddam";
-    f1.roll = "26016060";
-    f1.branch = "B.A. in Artificial Intelligence and Law (UG)";
-    f1.year = "Semester II · Batch 2026";
-    f1.college = "O.P. Jindal Global University (JGLS)";
-    f1.email = "26jgls-vgaddam@jgu.edu.in";
-    f1.am = ["Semester II student of B.A. in AI and Law","Interested in both technology and the law","A calm, thoughtful listener","Still learning to speak up more in class"];
+    f1.name = "Peer 01";
+    f1.roll = "";
+    f1.branch = "AI & Law";
+    f1.year = "";
+    f1.college = "";
+    f1.email = "";
+    f1.am = ["Undergraduate student exploring AI and Law","Interested in both technology and the law","A calm, thoughtful listener","Still learning to speak up more in class"];
     f1.want = ["A lawyer or policy specialist who understands technology","Confident in public speaking and debate","A reliable friend and teammate"];
     f1.aspirations = ["Build a career where technology and law meet","Understand how AI should be regulated","Grow in academic and speaking confidence"];
     f1.family = ["Study seriously and complete the degree well","Build a stable and respected career"];
     f1.friendsExp = ["Be a dependable friend","Stay in touch and make time for the group"];
     f1.nation = ["Help shape fair rules for new technology","Use legal and technical knowledge responsibly"];
-    f1.achievements = ["Secured admission to JGLS for B.A. in AI and Law","Completed the first semester of the programme","Started exploring how technology and law connect"];
+    f1.achievements = ["Secured admission to an interdisciplinary AI and Law programme","Completed the first semester of the programme","Started exploring how technology and law connect"];
     f1.step1Choice = "Studying";
     f1.step1Note = "Attending classes, keeping up with legal readings, and building phone-free study blocks.";
     f1.step2Choice = "Lawyer";
@@ -818,21 +817,21 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     f1.efforts = ["Follow a weekly study plan.","Ask professors and seniors for guidance.","Read and write a little every day."];
     f1.resolve = ["Concerns: break readings into daily targets","Confusions: talk to seniors in technology law"];
 
-    // Slot 02: Vadde Sathyavardhan
+    // Slot 02: Peer 02
     var f2 = makePersonBase("friend_slot_2", 2, true);
-    f2.name = "Vadde Sathyavardhan";
-    f2.roll = "2024110006";
-    f2.branch = "BBA";
-    f2.year = "Semester 6";
-    f2.college = "GITAM (Deemed to be University), Hyderabad";
-    f2.email = "vvadde@student.gitam.edu";
-    f2.am = ["Semester 6 BBA student at GITAM Hyderabad","Interested in management, marketing and how organisations grow","Collaborative teammate who enjoys presentations"];
+    f2.name = "Peer 02";
+    f2.roll = "";
+    f2.branch = "Business Administration";
+    f2.year = "";
+    f2.college = "";
+    f2.email = "";
+    f2.am = ["Undergraduate Business Administration student","Interested in management, marketing and how organisations grow","Collaborative teammate who enjoys presentations"];
     f2.want = ["A capable business leader who makes ethical decisions","Confident in networking, negotiation and public speaking","Financially disciplined and calm under workplace pressure"];
     f2.aspirations = ["Build a strong career in business management and strategy","Develop leadership and financial decision-making skills","Graduate with clarity on career or MBA goals"];
     f2.family = ["Complete the BBA degree well and enter a stable career","Become financially independent"];
     f2.friendsExp = ["Stay supportive, approachable and dependable","Keep the group connected beyond college"];
     f2.nation = ["Practice ethical business and responsible leadership","Contribute to community well-being"];
-    f2.achievements = ["Reached the final semester of BBA at GITAM Hyderabad","Developed teamwork and presentation experience","Built practical understanding of management fundamentals"];
+    f2.achievements = ["Reached the final year of an undergraduate business programme","Developed teamwork and presentation experience","Built practical understanding of management fundamentals"];
     f2.step1Choice = "Doing MBA";
     f2.step1Note = "Balancing final-semester BBA coursework with interview practice and case studies.";
     f2.step2Choice = "Businessman";
@@ -1290,7 +1289,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
         '<button type="button" class="soft xs" data-edit-profile="' + esc(pid) + '">&#9998; Edit Details</button>' +
       '</div>' +
       '<div class="details-grid">' +
-        '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(p.name) + '</span></div>' +
+        '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(p.name || "—") + '</span></div>' +
         '<div class="detail-item"><span class="detail-label">Roll Number</span><span class="detail-val">' + esc(p.roll || "—") + '</span></div>' +
         '<div class="detail-item"><span class="detail-label">Branch / Programme</span><span class="detail-val">' + esc(p.branch || "—") + '</span></div>' +
         '<div class="detail-item"><span class="detail-label">Batch / Year</span><span class="detail-val">' + esc(p.year || "—") + '</span></div>' +
@@ -1315,11 +1314,11 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
           '<button type="button" class="soft xs" data-edit-mentor="1">&#9998; Edit Mentor</button>' +
         '</div>' +
         '<div class="details-grid">' +
-          '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(m.name) + '</span></div>' +
-          '<div class="detail-item"><span class="detail-label">Emp ID</span><span class="detail-val">' + esc(m.empId) + '</span></div>' +
-          '<div class="detail-item"><span class="detail-label">Designation</span><span class="detail-val">' + esc(m.designation) + '</span></div>' +
-          '<div class="detail-item"><span class="detail-label">Department</span><span class="detail-val">' + esc(m.department) + '</span></div>' +
-          '<div class="detail-item full"><span class="detail-label">Email</span><span class="detail-val"><a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a></span></div>' +
+          '<div class="detail-item"><span class="detail-label">Name</span><span class="detail-val">' + esc(m.name || "—") + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Emp ID</span><span class="detail-val">' + esc(m.empId || "—") + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Designation</span><span class="detail-val">' + esc(m.designation || "—") + '</span></div>' +
+          '<div class="detail-item"><span class="detail-label">Department</span><span class="detail-val">' + esc(m.department || "—") + '</span></div>' +
+          '<div class="detail-item full"><span class="detail-label">Email</span><span class="detail-val">' + (m.email ? '<a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : "—") + '</span></div>' +
         '</div>' +
       '</section>';
       cards.push({label: "Mentor Details", html: cMentor});
@@ -2167,14 +2166,14 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     } else if (btn.hasAttribute("data-edit-profile")){
       var pE2 = getPerson(btn.getAttribute("data-edit-profile"));
       openModal("Edit Details",
-        '<div class="field"><label>Name</label><input type="text" name="name" value="' + esc(pE2.name) + '" required></div>' +
+        '<div class="field"><label>Name</label><input type="text" name="name" value="' + esc(pE2.name) + '"></div>' +
         '<div class="field"><label>Roll Number</label><input type="text" name="roll" value="' + esc(pE2.roll) + '"></div>' +
         '<div class="field"><label>Branch / Programme</label><input type="text" name="branch" value="' + esc(pE2.branch) + '"></div>' +
         '<div class="field"><label>Batch / Year</label><input type="text" name="year" value="' + esc(pE2.year) + '"></div>' +
         '<div class="field"><label>Institution</label><input type="text" name="college" value="' + esc(pE2.college) + '"></div>' +
         '<div class="field"><label>Email</label><input type="text" name="email" value="' + esc(pE2.email) + '"></div>',
         function(fd){
-          pE2.name = String(fd.get("name") || "").trim() || pE2.name;
+          pE2.name = String(fd.get("name") || "").trim();
           pE2.roll = String(fd.get("roll") || "").trim();
           pE2.branch = String(fd.get("branch") || "").trim();
           pE2.year = String(fd.get("year") || "").trim();
@@ -2185,7 +2184,7 @@ footer{text-align:center;color:var(--muted);font-size:0.81rem;margin:56px 0 32px
     } else if (btn.hasAttribute("data-edit-mentor")){
       var m = state.me.mentor;
       openModal("Edit Mentor Details",
-        '<div class="field"><label>Mentor Name</label><input type="text" name="name" value="' + esc(m.name) + '" required></div>' +
+        '<div class="field"><label>Mentor Name</label><input type="text" name="name" value="' + esc(m.name) + '"></div>' +
         '<div class="field"><label>Emp ID</label><input type="text" name="empId" value="' + esc(m.empId) + '"></div>' +
         '<div class="field"><label>Designation</label><input type="text" name="designation" value="' + esc(m.designation) + '"></div>' +
         '<div class="field"><label>Department</label><input type="text" name="department" value="' + esc(m.department) + '"></div>' +
